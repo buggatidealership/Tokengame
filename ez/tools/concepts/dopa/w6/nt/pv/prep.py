@@ -15,6 +15,7 @@ CO = {'INTU': {'logo': 'data/co/INTU.svg', 'col': '#236cff', 'when': 'after the 
       'ZOOM': {'logo': 'data/co/ZOOM.png', 'col': '#0b5cff', 'when': 'after the close'}, 'SMTC': {'logo': 'data/co/SMTC.png', 'col': '#6bc4ca', 'when': 'after the close'},
       'SYM': {'logo': 'data/co/SYM.png', 'col': '#78be20', 'when': 'after the close'}, 'MDT': {'logo': 'data/co/MDT.png', 'col': '#224a87', 'when': 'before the open'},
       'ADI': {'logo': 'data/co/ADI.png', 'col': '#0067b9', 'when': 'before the open'}, 'DELL': {'logo': 'data/co/DELL.png', 'col': '#007db8', 'when': 'after the close'},
+      'RBRK': {'logo': 'data/co/RBRK.png', 'col': '#08b697', 'when': 'after the close'}, 'NIO': {'logo': 'data/co/NIO.png', 'col': '#111111', 'when': 'before the open', 'rep': 'Reports tomorrow before the open'},
       'WDAY': {'logo': 'data/co/WDAY.png', 'col': '#3069b5', 'when': 'after the close'}, 'AMBA': {'logo': 'data/co/AMBA.png', 'col': '#95c76b', 'when': 'after the close'},
       'HPQ': {'logo': 'data/co/HPQ.png', 'col': '#0096d6', 'when': 'after the close'}, 'ADSK': {'logo': 'data/co/ADSK.png', 'col': '#000000', 'when': 'after the close'}}
 LAB = {'GPT': ('OpenAI', 'US'), 'Claude': ('Anthropic', 'US'), 'Grok': ('xAI', 'US'), 'Gemini': ('Google', 'US'), 'Qwen': ('Alibaba', 'CN')}
@@ -28,7 +29,11 @@ CL = {'INTU': {'GPT': 'Higher QuickBooks renewal prices', 'Claude': 'growth slow
       'SMTC': {'GPT': 'Orders for 800G chips are rising', 'Claude': 'the stock rose 16% today', 'Grok': 'AI-connectivity cycle after sharp drop',
                'Gemini': 'analyst target cuts and a damaged chart', 'Qwen': 'Chips got their leader back'},
       'DELL': {'GPT': 'Dell has racks running at Nscale', 'Claude': 'chip tape has set every AI close', 'Grok': 'AI-server cycle after washout',
-               'Gemini': 'memory cost and PC headwinds', 'Qwen': 'HPE beat and raised guidance and got sold 13% today'}}
+               'Gemini': 'memory cost and PC headwinds', 'Qwen': 'HPE beat and raised guidance and got sold 13% today'},
+      'RBRK': {'GPT': 'New subscription sales are growing faster', 'Claude': 'Four raises running', 'Grok': 'AI-security ownership after multi-quarter run',
+               'Gemini': 'Crowded 97% Buy ratings', 'Qwen': 'the Street sits inside it'},
+      'NIO': {'GPT': 'ES8 deliveries are slowing', 'Claude': '58% off its high', 'Grok': 'China EV recovery ownership',
+              'Gemini': 'October deliveries sliding 15% YoY', 'Qwen': 'ONVO halved'}}
 strip = lambda s: ' ' + re.sub(r'\s+', ' ', re.sub(r'[.,;:!?"()]', ' ', s)).strip() + ' '
 day = lambda d: datetime.date.fromisoformat(d).strftime('%A')
 out = {'cos': {}, 'calls': [], 'marks': {k: marks[k] for k in ['GPT', 'CLAUDE', 'GROK', 'GEMINI', 'QWEN']}}

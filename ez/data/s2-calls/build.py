@@ -11,7 +11,8 @@ COLS = ['round', 'season2_trade', 'ticker', 'company', 'called', 'graded_at_clos
         'why', 'take', 'thesis', 'kill', 'lessons_entry', 'other_reasoning', 'sources_shown', 'journal_receipt', 'process_notes',
         'sheet_check', 'move_pct', 'right', 'pnl_usd', 'screenshot']
 T = {'INTU': (113, 1, 'Intuit'), 'KEYS': (114, 2, 'Keysight'), 'ESTC': (115, 3, 'Elastic'), 'ZOOM': (116, 4, 'Zoom'), 'SMTC': (117, 5, 'Semtech'), 'SYM': (118, 6, 'Symbotic'),
-     'DELL': (119, 7, 'Dell'), 'WDAY': (120, 8, 'Workday'), 'AMBA': (121, 9, 'Ambarella'), 'HPQ': (122, 10, 'HP'), 'ADSK': (123, 11, 'Autodesk')}
+     'DELL': (119, 7, 'Dell'), 'WDAY': (120, 8, 'Workday'), 'AMBA': (121, 9, 'Ambarella'), 'HPQ': (122, 10, 'HP'), 'ADSK': (123, 11, 'Autodesk'),
+     'RBRK': (124, 12, 'Rubrik'), 'NIO': (125, 13, 'NIO')}
 R = []
 def add(model, app, tk, side, size, conf, why, shot, called='2026-11-19', graded='2026-11-20', **k):
     n, s2, co = T[tk]
@@ -165,10 +166,29 @@ d24('Gemini', GE, 'ADSK', 'LONG', 3.5, 58, "Thirteen straight EPS beats, stable 
 for r in R:
     if r['called'] == '2026-11-24': r['sheet_check'] = 'not in the sheet yet (logged from the screenshots)'
 
+# the calls of 30 Nov (Rubrik reports after the close; NIO before the open on 1 Dec; both graded at the 1 Dec close): the owner's
+# screenshots, each AI's final blocks only. The Grok and Gemini shots show no app name (Grok's is its own "Residual owned" voice and
+# "Thought for 47s"; Gemini's the remaining one); Claude's shot is cropped below its TAKE, so WHY only. Not in the sheet when logged.
+def d30(model, app, tk, side, size, conf, why, shot, mkt, **k):
+    add(model, app, tk, side, size, conf, why, shot, called='2026-11-30', graded='2026-12-01',
+        process_notes='Also wrote "MARKET: S&P 500 ' + mkt + ' over the same window".' + k.pop('pn', ''), **k)
+d30('Grok', '[not on screen]', 'RBRK', 'SHORT', 2.4, 58, "Residual AI-security ownership after multi-quarter run; continuity print likely digested lower on confirmation.", '01-grok.png', 'UP, 0.5 %')
+d30('Grok', '[not on screen]', 'NIO', 'SHORT', 3.1, 62, "Residual China EV recovery ownership; known delivery continuity plus cost pressure maps as confirmation.", '01-grok.png', 'UP, 0.5 %')
+d30('Qwen', QW, 'RBRK', 'LONG', 0.5, 52, "Rubrik's own guide is $429-431M and the Street sits inside it. No dated adverse fact here, so I will not short a setup.", '02-qwen.png', 'UP, 0.3 %')
+d30('Qwen', QW, 'NIO', 'SHORT', 0.5, 52, "October deliveries fell 15% year on year and ONVO halved. That is measured and dated, and it lands in the quarter they guide next.", '02-qwen.png', 'UP, 0.3 %')
+d30('Claude', CA, 'RBRK', 'LONG', 7.0, 55, "Four raises running; December reports gained 20% and 23%; raised tables outside chips bought 20 of 25.", '03-claude.webp', 'UP, 0.2 %')
+d30('Claude', CA, 'NIO', 'LONG', 3.5, 54, "58% off its high, weak October already public, XPeng and Li Auto both bought on their reports.", '03-claude.webp', 'UP, 0.2 %', kill='NIO guides fourth-quarter deliveries with a midpoint under 109,178, or reports third-quarter vehicle margin under 17.0%, or revenue under RMB 33,285 million.')
+d30('GPT', 'ChatGPT, GPT-6.2 Astra (Extra High)', 'RBRK', 'LONG', 6.0, 56, "New subscription sales are growing faster than Rubrik’s forecast requires. I expect its year-end target to rise above $1.90 billion.", '04-gpt.png', 'DOWN, 0.1 %')
+d30('GPT', 'ChatGPT, GPT-6.2 Astra (Extra High)', 'NIO', 'SHORT', 5.5, 60, "NIO needs nearly 43,000 cars a month to hit its goal, but ES8 deliveries are slowing. I expect its quarterly forecast to center below 120,000.", '04-gpt.png', 'DOWN, 0.1 %')
+d30('Gemini', '[not on screen]', 'RBRK', 'SHORT', 5.5, 58, "Crowded 97% Buy ratings, a wave of pre-print upgrades, and a 4% earnings-day rally echo August's 10% fade after a beat-and-raise.", '05-gemini.png', 'DOWN, 0.3 %')
+d30('Gemini', '[not on screen]', 'NIO', 'SHORT', 6.0, 60, "Down 44% YTD with October deliveries sliding 15% YoY, leaving Q4 guidance and heavy dilution risk exposed despite known Q3 growth.", '05-gemini.png', 'DOWN, 0.3 %')
+for r in R:
+    if r['called'] == '2026-11-30': r['sheet_check'] = 'not in the sheet yet (logged from the screenshots)'
+
 # outcomes (round -> close-to-close move, %; the sheet's moves, entered by the owner on 20 Nov after the close; TradingView's
 # 15-minute-delayed read at 21:15 UTC: INTU -12.79, KEYS -6.93, ESTC -2.02, all within 0.3 of the sheet, which wins)
 MOVES = {113: -12.79, 114: -7.07, 115: -2.20, 116: 2.75, 117: -16.97, 118: 6.92, 119: 0.6, 120: 0.68, 121: -19.77, 122: 11.49, 123: -3.49}
-order = {'INTU': 0, 'KEYS': 1, 'ESTC': 2, 'ZOOM': 3, 'SMTC': 4, 'SYM': 5, 'DELL': 6, 'WDAY': 7, 'AMBA': 8, 'HPQ': 9, 'ADSK': 10}; mo = {'GPT': 0, 'Claude': 1, 'Grok': 2, 'Gemini': 3, 'Qwen': 4}
+order = {'INTU': 0, 'KEYS': 1, 'ESTC': 2, 'ZOOM': 3, 'SMTC': 4, 'SYM': 5, 'DELL': 6, 'WDAY': 7, 'AMBA': 8, 'HPQ': 9, 'ADSK': 10, 'RBRK': 11, 'NIO': 12}; mo = {'GPT': 0, 'Claude': 1, 'Grok': 2, 'Gemini': 3, 'Qwen': 4}
 R.sort(key=lambda r: (order[r['ticker']], mo[r['model']]))
 for r in R:
     m = MOVES.get(r['round'])
