@@ -15,6 +15,7 @@ CO = {'INTU': {'logo': 'data/co/INTU.svg', 'col': '#236cff', 'when': 'after the 
       'ZOOM': {'logo': 'data/co/ZOOM.png', 'col': '#0b5cff', 'when': 'after the close'}, 'SMTC': {'logo': 'data/co/SMTC.png', 'col': '#6bc4ca', 'when': 'after the close'},
       'SYM': {'logo': 'data/co/SYM.png', 'col': '#78be20', 'when': 'after the close'}, 'MDT': {'logo': 'data/co/MDT.png', 'col': '#224a87', 'when': 'before the open'},
       'ADI': {'logo': 'data/co/ADI.png', 'col': '#0067b9', 'when': 'before the open'}, 'DELL': {'logo': 'data/co/DELL.png', 'col': '#007db8', 'when': 'after the close'},
+      'MRVL': {'logo': 'data/co/MRVL.png', 'col': '#111111', 'when': 'after the close'},
       'RBRK': {'logo': 'data/co/RBRK.png', 'col': '#08b697', 'when': 'after the close'}, 'NIO': {'logo': 'data/co/NIO.png', 'col': '#111111', 'when': 'before the open', 'rep': 'Reports tomorrow before the open'},
       'WDAY': {'logo': 'data/co/WDAY.png', 'col': '#3069b5', 'when': 'after the close'}, 'AMBA': {'logo': 'data/co/AMBA.png', 'col': '#95c76b', 'when': 'after the close'},
       'HPQ': {'logo': 'data/co/HPQ.png', 'col': '#0096d6', 'when': 'after the close'}, 'ADSK': {'logo': 'data/co/ADSK.png', 'col': '#000000', 'when': 'after the close'}}
