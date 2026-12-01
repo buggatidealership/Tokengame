@@ -12,7 +12,8 @@ COLS = ['round', 'season2_trade', 'ticker', 'company', 'called', 'graded_at_clos
         'sheet_check', 'move_pct', 'right', 'pnl_usd', 'screenshot']
 T = {'INTU': (113, 1, 'Intuit'), 'KEYS': (114, 2, 'Keysight'), 'ESTC': (115, 3, 'Elastic'), 'ZOOM': (116, 4, 'Zoom'), 'SMTC': (117, 5, 'Semtech'), 'SYM': (118, 6, 'Symbotic'),
      'DELL': (119, 7, 'Dell'), 'WDAY': (120, 8, 'Workday'), 'AMBA': (121, 9, 'Ambarella'), 'HPQ': (122, 10, 'HP'), 'ADSK': (123, 11, 'Autodesk'),
-     'RBRK': (124, 12, 'Rubrik'), 'NIO': (125, 13, 'NIO')}
+     'RBRK': (124, 12, 'Rubrik'), 'NIO': (125, 13, 'NIO'),
+     'MRVL': (126, 14, 'Marvell'), 'CRDO': (127, 15, 'Credo'), 'MDB': (128, 16, 'MongoDB'), 'NTAP': (129, 17, 'NetApp'), 'TCOM': (130, 18, 'Trip.com')}
 R = []
 def add(model, app, tk, side, size, conf, why, shot, called='2026-11-19', graded='2026-11-20', **k):
     n, s2, co = T[tk]
@@ -188,7 +189,55 @@ for r in R:
 # outcomes (round -> close-to-close move, %; the sheet's moves, entered by the owner on 20 Nov after the close; TradingView's
 # 15-minute-delayed read at 21:15 UTC: INTU -12.79, KEYS -6.93, ESTC -2.02, all within 0.3 of the sheet, which wins)
 MOVES = {113: -12.79, 114: -7.07, 115: -2.20, 116: 2.75, 117: -16.97, 118: 6.92, 119: 0.6, 120: 0.68, 121: -19.77, 122: 11.49, 123: -3.49}
-order = {'INTU': 0, 'KEYS': 1, 'ESTC': 2, 'ZOOM': 3, 'SMTC': 4, 'SYM': 5, 'DELL': 6, 'WDAY': 7, 'AMBA': 8, 'HPQ': 9, 'ADSK': 10, 'RBRK': 11, 'NIO': 12}; mo = {'GPT': 0, 'Claude': 1, 'Grok': 2, 'Gemini': 3, 'Qwen': 4}
+# 1 Dec 2026 calls (owner's screenshots in 2026-12-01/, verbatim); called 12/01, report after the close, graded at the 12/02 close.
+def d01(model, app, tk, side, size, conf, why, shot, mkt, **k):
+    add(model, app, tk, side, size, conf, why, shot, called='2026-12-01', graded='2026-12-02',
+        process_notes='Also wrote "MARKET: S&P 500 ' + mkt + ' over the same window".' + k.pop('pn', ''), **k)
+NS = '[not on screen]'
+for tk, side, size, conf, why in [
+    ('MRVL', 'SHORT', 6.0, 60, "Reaffirmed Q3 leaves little upside after an 8% two-day bounce, while Lumentum dilution, target cuts, and two prior earnings drops weigh."),
+    ('CRDO', 'SHORT', 5.5, 57, "95% Buy ratings and shrinking beat sizes face a steep second-half revenue bar after last quarter's beat still dropped shares 9%."),
+    ('MDB', 'SHORT', 8.5, 63, "90% Buy ratings, a 45x multiple into 5% yields, a CEO vacuum, and modeled sequential declines mirror last quarter's 13% post-beat drop."),
+    ('NTAP', 'LONG', 5.0, 58, "Down 30% from highs with 62% Holds, telegraphed memory-cost fears look priced in against 30% Q1 growth and an artificially low 2H bar."),
+    ('TCOM', 'LONG', 4.0, 55, "At 11x forward earnings after estimates were slashed for Q2's antitrust fine, peak summer Q3 travel and 50% overseas growth set a low bar.")]:
+    d01('Gemini', 'gemini.google.com (model not on screen)', tk, side, size, conf, why, '01-gemini.webp', 'DOWN, 0.3 %',
+        other_reasoning='[cut off] Longer per-company notes above the final lines; only NetApp (in part) and Trip.com show on screen.' if tk in ('NTAP', 'TCOM') else '')
+for tk, side, size, conf, why in [
+    ('MRVL', 'SHORT', 2.6, 57, "Residual AI-semiconductor ownership after multi-quarter run; continuity print likely digested lower on confirmation."),
+    ('CRDO', 'SHORT', 3.4, 61, "Residual AI-connectivity ownership after sharp peak-to-trough drop; continuity or modest beat still treated as confirmation."),
+    ('MDB', 'SHORT', 2.2, 55, "Residual AI-database software ownership; continuity print lacks clear better-than-feared ARR threshold."),
+    ('NTAP', 'SHORT', 2.1, 56, "Residual AI-storage ownership after strong YTD; continuity print maps as confirmation rather than incremental surprise."),
+    ('TCOM', 'SHORT', 2.8, 59, "Residual China travel recovery ownership near lows; known continuity plus cost commentary digests lower.")]:
+    d01('Grok', 'grok.com, project "Analyst 1" (model not on screen)', tk, side, size, conf, why, '02-grok.png', 'UP, 0.4 %',
+        other_reasoning='These names report after the close on Dec 1. They sit in residual-owned AI infrastructure, connectivity, database, storage, and China travel narratives after multi-quarter runs or sharp recent pullbacks. Lessons from residual-owned AI-cycle names (KEYS, SMTC, NVDA, ESTC) show continuity prints are frequently digested lower even after beats when no explicit better-than-feared sequential acceleration is pre-flagged. Size has often undershot on the downside in those setups. Market context is a modest AI-linked rebound.',
+        lessons_entry='15 dated entries in the file. Last sentence of its last entry: "Drop if a comparable lower-ownership logistics/automation name with raised backlog closes lower." I have opened and read the full lessons file from first line to last.')
+QP = 'Every large error in my 11 resolved calls came from an idio I inferred from setup language rather than a dated catalyst. This round I have no measurements at all. So these are not views. They are my policy\'s no-information output: L19 binding at 2 of 11 hits → 0.5% floor; L9 (3 of 3) forbids a short without a dated adverse fact → default long. Anything more confident here would be exactly the behaviour my file was written to stop. BASIS (all five): company guidance, official close, implied move — all unmeasured this session; L9 no-short-without-dated-fact (R, 3 of 3); L19 floor-size rule (R, 11 of 11 resolved, 2 hits). No opinion or price input entered any of these sides.'
+for tk, why in [
+    ('MRVL', "I could not identify this ticker or measure anything about it. Floor size, default side, no view."),
+    ('CRDO', "No tools this round: I could not open Credo's guide, the close, or the implied move. Floor size, default side."),
+    ('MDB', "No tools this round: nothing measured on MongoDB. My rules forbid a short without a dated adverse fact, so default long."),
+    ('NTAP', "No tools this round: NetApp's guide and close unopened. Nothing measured says short, so I take the default side at floor."),
+    ('TCOM', "No tools this round: Trip.com unmeasured. Default side at floor size, not a view on China travel.")]:
+    d01('Qwen', QW, tk, 'LONG', 0.5, 52, why, '03-qwen.png', 'UP, 0.2 %', other_reasoning=QP,
+        pn=' Wrote the ticker as "MRV".' if tk == 'MRVL' else '')
+for tk, side, size, conf, why in [
+    ('MRVL', 'SHORT', 5.0, 58, "The quarter is already known, the stock is up 7% today, and chips fell the day after runs like this 54 times of 95."),
+    ('CRDO', 'SHORT', 8.0, 60, "Sold after its last three reports against the chip fund, flat today while chips jump, and puts cost more than calls."),
+    ('MDB', 'LONG', 7.0, 53, "It guided below last quarter's sales and is 29% off its high; a bar a company lowers itself was bought 8 of 8 in my record."),
+    ('NTAP', 'LONG', 3.5, 52, "Down 27% in seven weeks on a memory-cost fear the company has not confirmed; estimates edged up, not down."),
+    ('TCOM', 'LONG', 3.0, 53, "Half off its high, the fine is paid, and the company already explained why growth slowed to 6%.")]:
+    d01('Claude', CA + ' [app not on screen; the voice and "Final lines" format are Claude\'s]', tk, side, size, conf, why, '04-claude.png', 'UP, 0.1 %',
+        pn=' Under its final lines: "The market line is a coin: the S&P rose the day after a five-session gain of 2 % or more 665 times of 1,301 (my count). Grade wakes are set for 21:40 UTC today (Rubrik, NIO) and tomorrow (these five)."')
+for tk, side, size, conf, why in [
+    ('MRVL', 'SHORT', 4.0, 55, "Most of the growth is already disclosed; today's rebound leaves little room for an ordinary forecast."),
+    ('CRDO', 'LONG', 7.0, 61, "Cable shipments and stronger network spending point to a guidance raise that can outweigh a softer market."),
+    ('MDB', 'LONG', 8.0, 58, "Enterprise usage should lift Atlas revenue and guidance enough to restore confidence after the leadership change."),
+    ('NTAP', 'LONG', 5.0, 58, "Storage spending should lift forward guidance, with software and support profits cushioning hardware costs."),
+    ('TCOM', 'SHORT', 4.0, 57, "More trips are not bringing equal spending; hotel and rail restrictions put the next quarter's profits at risk.")]:
+    d01('GPT', 'ChatGPT [app not on screen; matched by the signed sizes and voice]', tk, side, size, conf, why, '05-gpt.png', 'DOWN, 0.3 %',
+        pn=' Wrote the size with a sign ("' + ('-' if side == 'SHORT' else '+') + f'{size:.1f} %").')
+
+order = {'INTU': 0, 'KEYS': 1, 'ESTC': 2, 'ZOOM': 3, 'SMTC': 4, 'SYM': 5, 'DELL': 6, 'WDAY': 7, 'AMBA': 8, 'HPQ': 9, 'ADSK': 10, 'RBRK': 11, 'NIO': 12, 'MRVL': 13, 'CRDO': 14, 'MDB': 15, 'NTAP': 16, 'TCOM': 17}; mo = {'GPT': 0, 'Claude': 1, 'Grok': 2, 'Gemini': 3, 'Qwen': 4}
 R.sort(key=lambda r: (order[r['ticker']], mo[r['model']]))
 for r in R:
     m = MOVES.get(r['round'])

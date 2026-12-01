@@ -33,6 +33,8 @@ CL = {'INTU': {'GPT': 'Higher QuickBooks renewal prices', 'Claude': 'growth slow
                'Gemini': 'memory cost and PC headwinds', 'Qwen': 'HPE beat and raised guidance and got sold 13% today'},
       'RBRK': {'GPT': 'New subscription sales are growing faster', 'Claude': 'Four raises running', 'Grok': 'AI-security ownership after multi-quarter run',
                'Gemini': 'Crowded 97% Buy ratings', 'Qwen': 'the Street sits inside it'},
+      'MRVL': {'GPT': "today's rebound leaves little room", 'Claude': 'the stock is up 7% today', 'Grok': 'continuity print likely digested lower',
+               'Gemini': 'little upside after an 8% two-day bounce', 'Qwen': 'I could not identify this ticker'},
       'NIO': {'GPT': 'ES8 deliveries are slowing', 'Claude': '58% off its high', 'Grok': 'China EV recovery ownership',
               'Gemini': 'October deliveries sliding 15% YoY', 'Qwen': 'ONVO halved'}}
 strip = lambda s: ' ' + re.sub(r'\s+', ' ', re.sub(r'[.,;:!?"()]', ' ', s)).strip() + ' '
