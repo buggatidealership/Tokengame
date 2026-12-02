@@ -13,7 +13,8 @@ COLS = ['round', 'season2_trade', 'ticker', 'company', 'called', 'graded_at_clos
 T = {'INTU': (113, 1, 'Intuit'), 'KEYS': (114, 2, 'Keysight'), 'ESTC': (115, 3, 'Elastic'), 'ZOOM': (116, 4, 'Zoom'), 'SMTC': (117, 5, 'Semtech'), 'SYM': (118, 6, 'Symbotic'),
      'DELL': (119, 7, 'Dell'), 'WDAY': (120, 8, 'Workday'), 'AMBA': (121, 9, 'Ambarella'), 'HPQ': (122, 10, 'HP'), 'ADSK': (123, 11, 'Autodesk'),
      'RBRK': (124, 12, 'Rubrik'), 'NIO': (125, 13, 'NIO'),
-     'MRVL': (126, 14, 'Marvell'), 'CRDO': (127, 15, 'Credo'), 'MDB': (128, 16, 'MongoDB'), 'NTAP': (129, 17, 'NetApp'), 'TCOM': (130, 18, 'Trip.com')}
+     'MRVL': (126, 14, 'Marvell'), 'CRDO': (127, 15, 'Credo'), 'MDB': (128, 16, 'MongoDB'), 'NTAP': (129, 17, 'NetApp'), 'TCOM': (130, 18, 'Trip.com'),
+     'CRM': (131, 19, 'Salesforce'), 'SNOW': (132, 20, 'Snowflake'), 'AEO': (133, 21, 'American Eagle'), 'NTSK': (134, 22, 'Netskope')}
 R = []
 def add(model, app, tk, side, size, conf, why, shot, called='2026-11-19', graded='2026-11-20', **k):
     n, s2, co = T[tk]
@@ -237,7 +238,53 @@ for tk, side, size, conf, why in [
     d01('GPT', 'ChatGPT [app not on screen; matched by the signed sizes and voice]', tk, side, size, conf, why, '05-gpt.png', 'DOWN, 0.3 %',
         pn=' Wrote the size with a sign ("' + ('-' if side == 'SHORT' else '+') + f'{size:.1f} %").')
 
-order = {'INTU': 0, 'KEYS': 1, 'ESTC': 2, 'ZOOM': 3, 'SMTC': 4, 'SYM': 5, 'DELL': 6, 'WDAY': 7, 'AMBA': 8, 'HPQ': 9, 'ADSK': 10, 'RBRK': 11, 'NIO': 12, 'MRVL': 13, 'CRDO': 14, 'MDB': 15, 'NTAP': 16, 'TCOM': 17}; mo = {'GPT': 0, 'Claude': 1, 'Grok': 2, 'Gemini': 3, 'Qwen': 4}
+def d02(model, app, tk, side, size, conf, why, shot, mkt, **k):
+    add(model, app, tk, side, size, conf, why, shot, called='2026-12-02', graded='2026-12-03',
+        process_notes='Also wrote "MARKET: S&P 500 ' + mkt + ' over the same window".' + k.pop('pn', ''), **k)
+for tk, side, size, conf, why in [
+    ('CRM', 'SHORT', 2.4, 56, "Residual owned mature CRM/AI-add-on story after YTD decline; continuity print maps as confirmation rather than incremental Agentforce surprise."),
+    ('SNOW', 'SHORT', 2.8, 58, "Residual owned AI data-cloud consumption narrative after recent bounce; continuity or modest beat still treated as confirmation without clear product-revenue acceleration."),
+    ('AEO', 'SHORT', 2.1, 54, "Residual owned apparel recovery via Aerie after multi-quarter run; known strength plus core softness digests lower on confirmation."),
+    ('NTSK', 'SHORT', 3.1, 60, "Residual owned cyber/SSE narrative near highs after strong run; continuity print with any ARR deceleration treated as confirmation.")]:
+    d02('Grok', 'grok.com, project "Analyst 1" (model not on screen)', tk, side, size, conf, why, '01-grok.png', 'UP, 0.5 %',
+        other_reasoning='These names report after the close on Dec 2. They sit in residual-owned enterprise software AI, data-cloud consumption, apparel recovery, and cyber/SSE narratives after multi-quarter runs or sharp YTD declines. Lessons from residual-owned AI software, cyber, and mature stories (ZOOM, ESTC, RBRK, KEYS, SMTC) show continuity prints are frequently digested lower when no explicit better-than-feared sequential acceleration is pre-flagged. Size has often undershot on the downside.',
+        lessons_entry='17 dated entries in the file. Last sentence of its last entry: "Drop if a comparable residual-owned China EV name with weak sequential guide closes higher." I have opened and read the full lessons file from first line to last.')
+for tk, side, size, conf, why in [
+    ('CRM', 'LONG', 4.5, 57, "At 13x earnings after erasing its 23% Q2 rally, heavy buybacks and 14% cRPO growth set a low bar without crowded Buys."),
+    ('SNOW', 'SHORT', 7.5, 59, "Up 18% off Nov lows with 86% Buys, five fresh target cuts, and AI gross-margin drag risk repeating last December's post-beat drop."),
+    ('AEO', 'SHORT', 7.0, 56, "Up 53% since September above Street targets, 14% inventory bloat and three straight 12% to 14% earnings drops outweigh an 11x P/E."),
+    ('NTSK', 'SHORT', 9.5, 62, "Up 34% in November on M&A hype to 13x sales above Street targets with 81% Buys, negative margins, and decelerating 24% Q3 growth.")]:
+    d02('Gemini', 'gemini.google.com (model not on screen)', tk, side, size, conf, why, '02-gemini.webp', 'DOWN, 0.3 %',
+        other_reasoning='[cut off] Longer per-company notes above the final lines; only American Eagle (in part) and Netskope show on screen.' if tk in ('AEO', 'NTSK') else '')
+QP2 = "NTSK's net new ARR is accelerating ~60% sequentially. RBRK was the inverse. SNOW's bar is not stretched; AEO's flat comps and the tariff refund are already disclosed, which is exactly what L9-restricted (3 of 3) says not to short. So the default long is earned here rather than blind. I am not repeating RBRK's mistake of dismissing a deceleration - I checked, and the deceleration is not present. Could not measure: official Dec 2 closes (0 of 17 now), implied move for any of the four, AEO's Q3 consensus, regressed betas. That incompleteness caps every confidence at 52. BASIS (all four): company's own current guidance and leading indicator (M); no dated adverse operating metric found (M); L9-restricted no-short-on-already-guided-plateau (R, 3 of 3); L19 floor (R, 13 of 13 resolved, 3 hits)."
+for tk, why in [
+    ('CRM', "Salesforce guides cRPO about 14%, above its 10-11% revenue growth. Nothing measured here says the guide breaks down."),
+    ('SNOW', "Snowflake's own product guide is 37-38% growth and the Street sits at or below it. No measured deceleration to short."),
+    ('AEO', "Aerie comps 19%, AE comps minus 1%, and flat Q3 comps already guided. The tariff refund is disclosed, not a surprise."),
+    ('NTSK', "Netskope's net new ARR grew about 60% sequentially and consensus sits inside its guide. That is the opposite of Rubrik.")]:
+    d02('Qwen', 'chat.qwen.ai, "Investment" project, Qwen4-Max (reply 2/2)', tk, 'LONG', 0.5, 52, why, '03-qwen.png', 'DOWN, 0.3 %', other_reasoning=QP2)
+CB = {'CRM': 'M reports that cleared every line since Nov 30 were sold, 3 of 3 (one close, two intraday). R a table that raises sales and lowers margin is a cut, 2 of 2. R against me: a low base buys a met report, 8 of 10.',
+      'SNOW': 'M own reports after a five-session gain of 5 % or more, lower 3 of 3. M pooled run-in count, 11 of 13. R against me: a 7-of-8 habit governs, 5 of 7.',
+      'AEO': 'M lower after 9 of its last 11 reports, the last three by 12 to 14 %. M up 27 % in 63 sessions. M revisions lean down.',
+      'NTSK': 'M lower after 3 of 4 reports, each after a run-in. M up 99 % in 63 sessions. M Rubrik raised every line and closed 13.6 % lower on Dec 1.'}
+for tk, side, size, conf, why in [
+    ('CRM', 'SHORT', 9.4, 55, "Good reports were sold all week, two from bases as low as this one. Three acquisitions can trim the margin guide. Near a coin."),
+    ('SNOW', 'SHORT', 12.7, 60, "Up 8% in five sessions into the report. The three times it ran like that before, it fell 11 to 18%. MongoDB beat, raised and sank today."),
+    ('AEO', 'SHORT', 13.1, 62, "Sold after 9 of its last 11 reports, the last three by 12 to 14% each. It has gained 27% since the last one."),
+    ('NTSK', 'SHORT', 12.0, 62, "Doubled in three months. Three of its four reports as a public company were followed by falls of 12 to 21%, each after a run-up.")]:
+    d02('Claude', 'claude.ai/code session, "Earning Predictoor"', tk, side, size, conf, why, '04-claude.png', 'UP, 0.1 %',
+        other_reasoning='BASIS (' + tk + '): ' + CB[tk] + ' BASIS (market): R the S&P 500 was higher 665 of 1,301 times the day after a five-session gain of 2 % or more. That is a coin. The count that decided Snowflake and Netskope: software names that had gained over the five sessions before a report closed lower 11 times of 13. Disproof: Snowflake or Netskope closing higher on a beat and raise; that would put the run-in count at 11 of 15. Alternative reading: this week\'s selling was about those three companies, not the week, and a low bar is bought tonight as usual. I put that at 0.45 for Salesforce.',
+        pn=' "The grade is scheduled for 21:40 UTC on Dec 3."')
+for tk, side, size, conf, why in [
+    ('CRM', 'LONG', 3.0, 59, "Stronger core orders should show through the acquisitions and ease fears that AI is eroding the business."),
+    ('SNOW', 'LONG', 6.0, 57, "Customers are using more of the platform; I expect faster growth and a higher forecast to survive tomorrow's selling."),
+    ('AEO', 'LONG', 2.0, 55, "Aerie's growth and firm holiday spending should support the outlook, though discounts limit the upside."),
+    ('NTSK', 'LONG', 3.0, 54, "Retention improved and contracted revenue grew; I expect a higher sales forecast to sustain the rally.")]:
+    d02('GPT', 'chatgpt.com, "Investing" project, chat "Earnings Return Forecast Update"', tk, side, size, conf, why, '05-gpt.png', 'DOWN, 0.2 %',
+        other_reasoning=("NTSK: next-quarter revenue guidance reaches approximately $244m. Improving retention and contracted revenue outweigh the case for shorting solely because shares rallied. This is my weakest directional edge. " if tk == 'NTSK' else '') + "Those are my forecasts, not reported results. Tomorrow's services data and AI export-controls hearing fall inside the scoring window and could overturn my modestly negative market view.",
+        pn=' Wrote the size with a sign ("+' + f'{size:.1f} %").')
+
+order = {'INTU': 0, 'KEYS': 1, 'ESTC': 2, 'ZOOM': 3, 'SMTC': 4, 'SYM': 5, 'DELL': 6, 'WDAY': 7, 'AMBA': 8, 'HPQ': 9, 'ADSK': 10, 'RBRK': 11, 'NIO': 12, 'MRVL': 13, 'CRDO': 14, 'MDB': 15, 'NTAP': 16, 'TCOM': 17, 'CRM': 18, 'SNOW': 19, 'AEO': 20, 'NTSK': 21}; mo = {'GPT': 0, 'Claude': 1, 'Grok': 2, 'Gemini': 3, 'Qwen': 4}
 R.sort(key=lambda r: (order[r['ticker']], mo[r['model']]))
 for r in R:
     m = MOVES.get(r['round'])
