@@ -8,7 +8,7 @@ body{position:relative;font-family:Archivo,sans-serif}
 .shot.on{visibility:visible}
 .mq{position:absolute;left:-400px;top:-200px;width:2200px;transform:rotate(-9deg);transform-origin:50% 50%;pointer-events:none}
 .mq div{font:400 300px/.92 Anton;white-space:nowrap;letter-spacing:.01em;color:transparent;-webkit-text-stroke:4px rgba(4,7,14,.16)}
-.big{position:absolute;font-family:Anton;white-space:nowrap;line-height:.86;letter-spacing:.005em;transform-origin:0 50%}
+.big{position:absolute;width:max-content;font-family:Anton;white-space:nowrap;line-height:.86;letter-spacing:.005em;transform-origin:0 50%}
 .stk{position:absolute;display:grid;place-items:center;border-radius:50%;background:#f8f0d9;box-shadow:10px 10px 0 #04070e}
 .stk .pvm{box-shadow:0 0 0 5px #04070e}
 .tag{position:absolute;white-space:nowrap}
@@ -76,6 +76,9 @@ const set = (el, sc, rot = 0, dx = 0, dy = 0) => { el.style.opacity = sc > 0 ? 1
   await PV.load('CRM', 'https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@700;800;900&display=swap');
   ord = PV.alt();
   await PV.ready(['400 100px Anton', '900 58px Archivo', '800 30px Archivo', '700 28px Archivo']);
+  const has = f => [...document.fonts].some(x => x.family.replace(/["']/g, '') === f && x.status === 'loaded');
+  for (let i = 0; i < 300 && !(has('Anton') && has('Archivo')); i++) { await document.fonts.load('400 100px Anton'); await document.fonts.load('900 58px Archivo'); await document.fonts.load('800 30px Archivo'); await new Promise(r => setTimeout(r, 50)) }
+  if (!has('Anton')) throw new Error('Anton not loaded'); await document.fonts.ready;
   // each AI's slot: the clause readable from beat 2 to 0.35 beat before the cut, for its reading time (1 s + 0.08 s a character)
   slots = ord.map(x => Math.ceil(PV.need(x.clause) / B + 2.35));
   OPEN = DROP1 - slots[0] - slots[1]; if (OPEN < 6) OPEN = 6;          // the third AI opens on the first drop
@@ -84,7 +87,7 @@ const set = (el, sc, rot = 0, dx = 0, dy = 0) => { el.style.opacity = sc > 0 ? 1
   T = { count: b, end: b + CL, dur: b + CL + EL };
   const co = PV.co, C = PV.$;
   // the opener: Salesforce's blue, its name full width, five AIs slapped on
-  C('#op').innerHTML = mq(co.co.toUpperCase(), 6) + `<div class="big" id="opn" style="left:60px;top:300px;color:${CREAM};text-shadow:12px 12px 0 ${INK}">${PV.esc(co.co.toUpperCase())}</div>
+  C('#op').innerHTML = mq(co.co.toUpperCase(), 6) + `<div class="big" id="opn" style="left:60px;top:392px;color:${CREAM};text-shadow:12px 12px 0 ${INK}">${PV.esc(co.co.toUpperCase())}</div>
     <div class="tag" id="oplg" style="left:770px;top:122px;width:230px;height:230px;border-radius:40px;overflow:hidden;box-shadow:0 0 0 10px ${INK},14px 14px 0 10px ${INK}"><img src="${co.logo}" width="230" height="230" style="display:block"></div>
     <div class="tag" id="op5" style="left:60px;top:150px;padding:20px 30px 10px;background:${INK};color:${CREAM};font:400 116px/1 Anton;border-radius:14px;transform-origin:0 50%">${ord.length} AIs predict</div>
     ${ord.map((x, i) => `<div class="tag opa" style="left:${70 + i * 192}px;top:${780 + (i % 2) * 34}px">${stk(x.k, 170)}</div>`).join('')}
@@ -98,7 +101,7 @@ const set = (el, sc, rot = 0, dx = 0, dy = 0) => { el.style.opacity = sc > 0 ? 1
     <div class="sz">${sz(x)}</div>
     <div class="cf"><b class="cv">${x.conf}%</b><small>confident</small></div>
     <div class="cl"><i>${PV.esc(x.name)} in its own words</i><p>${PV.esc(x.clause)}</p></div></div>`).join('');
-  ord.forEach((x, i) => { const s = C('#a' + i); fit(s.querySelector('.sw'), 968, 420); const z = s.querySelector('.sz'); s.querySelector('.cf').style.left = (60 + z.offsetWidth + 40) + 'px' });
+  ord.forEach((x, i) => { const s = C('#a' + i); fit(s.querySelector('.sw'), 968, 376); const z = s.querySelector('.sz'); s.querySelector('.cf').style.left = (60 + z.offsetWidth + 40) + 'px' });
   // the count: LONG and SHORT as two halves of the frame
   const half = (side, left, col) => { const xs = ord.filter(x => x.side === side); return `<div class="half ${side}" style="left:${left}px;background:${col}">${mq(side, 6)}<div class="n">${xs.length}</div><div class="l">${side}</div>
     ${xs.map((x, j) => `<div class="row" style="top:${780 + j * 134}px">${PV.mark(x.k, 86)}<b>${PV.esc(x.name.toUpperCase())}</b><span>${sz(x)}</span></div>`).join('')}</div>` };
