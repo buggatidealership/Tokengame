@@ -23,7 +23,10 @@ const CO = { INTU: ['Intuit', 'co/INTU.svg', 'NASDAQ'], KEYS: ['Keysight', 'co/K
   ZOOM: ['Zoom', 'co/ZOOM.png', 'NASDAQ', 'ZM'], SMTC: ['Semtech', 'co/SMTC.png', 'NASDAQ'], SYM: ['Symbotic', 'co/SYM.png', 'NASDAQ'],
   MDT: ['Medtronic', 'co/MDT.png', 'NYSE'], ADI: ['Analog Devices', 'co/ADI.png', 'NASDAQ'], DELL: ['Dell', 'co/DELL.png', 'NYSE'],
   WDAY: ['Workday', 'co/WDAY.png', 'NASDAQ'], AMBA: ['Ambarella', 'co/AMBA.png', 'NASDAQ'], HPQ: ['HP', 'co/HPQ.png', 'NYSE'],
-  ADSK: ['Autodesk', 'co/ADSK.png', 'NASDAQ'] };
+  ADSK: ['Autodesk', 'co/ADSK.png', 'NASDAQ'], RBRK: ['Rubrik', 'co/RBRK.png', 'NYSE'], NIO: ['NIO', 'co/NIO.png', 'NYSE'],
+  MRVL: ['Marvell', 'co/MRVL.png', 'NASDAQ'], CRDO: ['Credo', 'co/CRDO.png', 'NASDAQ'], MDB: ['MongoDB', 'co/MDB.png', 'NASDAQ'],
+  NTAP: ['NetApp', 'co/NTAP.png', 'NASDAQ'], TCOM: ['Trip.com', 'co/TCOM.png', 'NASDAQ'], CRM: ['Salesforce', 'co/CRM.png', 'NYSE'],
+  SNOW: ['Snowflake', 'co/SNOW.png', 'NYSE'], AEO: ['American Eagle', 'co/AEO.png', 'NYSE'], NTSK: ['Netskope', 'co/NTSK.png', 'NASDAQ'] };
 const SYM = t => CO[t][3] || t;
 // TradingView is the source of truth for moves (owner, 2026-11-20: "TradingView is our source of truth that we all use"). When the sheet
 // has no move yet, the move is TradingView's close-to-close change for the day, read from the endpoint TradingView's own screener page
