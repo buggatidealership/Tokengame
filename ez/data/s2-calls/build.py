@@ -323,6 +323,15 @@ for tk, size, conf, why in [
     ('GWRE', 0.5, 52, "Guidewire already fell 21% on tempered ARR guidance. I could not compute the ARR add, so this is the counted base rate, not a view.")]:
     d03('Qwen', 'chat.qwen.ai, "Investment" project, Qwen4-Max', tk, 'SHORT', size, conf, why, '04-qwen.png', 'DOWN, 0.3 %', other_reasoning=QP3)
 
+for tk, size, conf, why in [
+    ('VEEV', 3.5, 56, "Subscription growth should lift next quarter's outlook and ease fears that its core business is slowing."),
+    ('DOCU', 2.0, 53, "Customers are expanding their spending; I expect that evidence to outweigh encryption fears by the close."),
+    ('S', 6.0, 58, "Faster new sales and better profits can extend the security rally beyond tonight's headline beat."),
+    ('GWRE', 4.0, 56, "Insurers are committing to cloud upgrades; I expect stronger growth even after stripping out the acquisition.")]:
+    d03('GPT', 'ChatGPT app (phone), "Investing" project', tk, 'LONG', size, conf, why, '05-gpt.jpg', 'UP, +0.2 %',
+        other_reasoning='[cut off] "...customer expansion, SentinelOne profit growth, and Guidewire growth excluding acquisitions. SentinelOne is my strongest upside call; [cut off] weakest directional edge. All four [cut off] software and interest-rate risk."',
+        pn=f' Wrote the size with a sign ("+{size:.1f} %").')
+
 order = {'INTU': 0, 'KEYS': 1, 'ESTC': 2, 'ZOOM': 3, 'SMTC': 4, 'SYM': 5, 'DELL': 6, 'WDAY': 7, 'AMBA': 8, 'HPQ': 9, 'ADSK': 10, 'RBRK': 11, 'NIO': 12, 'MRVL': 13, 'CRDO': 14, 'MDB': 15, 'NTAP': 16, 'TCOM': 17, 'CRM': 18, 'SNOW': 19, 'AEO': 20, 'NTSK': 21, 'VEEV': 22, 'DOCU': 23, 'S': 24, 'GWRE': 25}; mo = {'GPT': 0, 'Claude': 1, 'Grok': 2, 'Gemini': 3, 'Qwen': 4}
 R.sort(key=lambda r: (order[r['ticker']], mo[r['model']]))
 for r in R:

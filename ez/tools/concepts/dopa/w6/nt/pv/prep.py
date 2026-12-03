@@ -49,7 +49,7 @@ CL = {'INTU': {'GPT': 'Higher QuickBooks renewal prices', 'Claude': 'growth slow
                'Gemini': 'little upside after an 8% two-day bounce', 'Qwen': 'I could not identify this ticker'},
       'CRM': {'GPT': 'Stronger core orders should show through', 'Claude': 'Good reports were sold all week', 'Grok': 'continuity print maps as confirmation',
               'Gemini': 'set a low bar without crowded Buys', 'Qwen': 'Salesforce guides cRPO about 14%'},
-      'DOCU': {'Claude': 'Near its high after a 17% run', 'Grok': 'continuity after multi-month run',
+      'DOCU': {'GPT': 'Customers are expanding their spending', 'Claude': 'Near its high after a 17% run', 'Grok': 'continuity after multi-month run',
                'Gemini': 'a pre-print dip set a low bar', 'Qwen': 'Docusign stopped reporting billings'},
       'NIO': {'GPT': 'ES8 deliveries are slowing', 'Claude': '58% off its high', 'Grok': 'China EV recovery ownership',
               'Gemini': 'October deliveries sliding 15% YoY', 'Qwen': 'ONVO halved'}}
