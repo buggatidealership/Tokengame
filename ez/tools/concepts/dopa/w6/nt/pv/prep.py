@@ -19,6 +19,7 @@ CO = {'INTU': {'logo': 'data/co/INTU.svg', 'col': '#236cff', 'when': 'after the 
       'NTAP': {'logo': 'data/co/NTAP.png', 'col': '#0067c5', 'when': 'after the close'}, 'TCOM': {'logo': 'data/co/TCOM.png', 'col': '#287dfa', 'when': 'after the close'},
       'MRVL': {'logo': 'data/co/MRVL.png', 'col': '#111111', 'when': 'after the close'},
       'CRM': {'logo': 'data/co/CRM.png', 'col': '#00a1e0', 'when': 'after the close'},
+      'DOCU': {'logo': 'data/co/DOCU.png', 'col': '#4c00ff', 'when': 'after the close'},
       'RBRK': {'logo': 'data/co/RBRK.png', 'col': '#08b697', 'when': 'after the close'}, 'NIO': {'logo': 'data/co/NIO.png', 'col': '#111111', 'when': 'before the open', 'rep': 'Reports tomorrow before the open'},
       'WDAY': {'logo': 'data/co/WDAY.png', 'col': '#3069b5', 'when': 'after the close'}, 'AMBA': {'logo': 'data/co/AMBA.png', 'col': '#95c76b', 'when': 'after the close'},
       'HPQ': {'logo': 'data/co/HPQ.png', 'col': '#0096d6', 'when': 'after the close'}, 'ADSK': {'logo': 'data/co/ADSK.png', 'col': '#000000', 'when': 'after the close'}}
@@ -48,6 +49,8 @@ CL = {'INTU': {'GPT': 'Higher QuickBooks renewal prices', 'Claude': 'growth slow
                'Gemini': 'little upside after an 8% two-day bounce', 'Qwen': 'I could not identify this ticker'},
       'CRM': {'GPT': 'Stronger core orders should show through', 'Claude': 'Good reports were sold all week', 'Grok': 'continuity print maps as confirmation',
               'Gemini': 'set a low bar without crowded Buys', 'Qwen': 'Salesforce guides cRPO about 14%'},
+      'DOCU': {'Claude': 'Near its high after a 17% run', 'Grok': 'continuity after multi-month run',
+               'Gemini': 'a pre-print dip set a low bar', 'Qwen': 'Docusign stopped reporting billings'},
       'NIO': {'GPT': 'ES8 deliveries are slowing', 'Claude': '58% off its high', 'Grok': 'China EV recovery ownership',
               'Gemini': 'October deliveries sliding 15% YoY', 'Qwen': 'ONVO halved'}}
 strip = lambda s: ' ' + re.sub(r'\s+', ' ', re.sub(r'[.,;:!?"()]', ' ', s)).strip() + ' '

@@ -14,7 +14,8 @@ T = {'INTU': (113, 1, 'Intuit'), 'KEYS': (114, 2, 'Keysight'), 'ESTC': (115, 3, 
      'DELL': (119, 7, 'Dell'), 'WDAY': (120, 8, 'Workday'), 'AMBA': (121, 9, 'Ambarella'), 'HPQ': (122, 10, 'HP'), 'ADSK': (123, 11, 'Autodesk'),
      'RBRK': (124, 12, 'Rubrik'), 'NIO': (125, 13, 'NIO'),
      'MRVL': (126, 14, 'Marvell'), 'CRDO': (127, 15, 'Credo'), 'MDB': (128, 16, 'MongoDB'), 'NTAP': (129, 17, 'NetApp'), 'TCOM': (130, 18, 'Trip.com'),
-     'CRM': (131, 19, 'Salesforce'), 'SNOW': (132, 20, 'Snowflake'), 'AEO': (133, 21, 'American Eagle'), 'NTSK': (134, 22, 'Netskope')}
+     'CRM': (131, 19, 'Salesforce'), 'SNOW': (132, 20, 'Snowflake'), 'AEO': (133, 21, 'American Eagle'), 'NTSK': (134, 22, 'Netskope'),
+     'VEEV': (135, 23, 'Veeva'), 'DOCU': (136, 24, 'Docusign'), 'S': (137, 25, 'SentinelOne'), 'GWRE': (138, 26, 'Guidewire')}
 R = []
 def add(model, app, tk, side, size, conf, why, shot, called='2026-11-19', graded='2026-11-20', **k):
     n, s2, co = T[tk]
@@ -284,7 +285,45 @@ for tk, side, size, conf, why in [
         other_reasoning=("NTSK: next-quarter revenue guidance reaches approximately $244m. Improving retention and contracted revenue outweigh the case for shorting solely because shares rallied. This is my weakest directional edge. " if tk == 'NTSK' else '') + "Those are my forecasts, not reported results. Tomorrow's services data and AI export-controls hearing fall inside the scoring window and could overturn my modestly negative market view.",
         pn=' Wrote the size with a sign ("+' + f'{size:.1f} %").')
 
-order = {'INTU': 0, 'KEYS': 1, 'ESTC': 2, 'ZOOM': 3, 'SMTC': 4, 'SYM': 5, 'DELL': 6, 'WDAY': 7, 'AMBA': 8, 'HPQ': 9, 'ADSK': 10, 'RBRK': 11, 'NIO': 12, 'MRVL': 13, 'CRDO': 14, 'MDB': 15, 'NTAP': 16, 'TCOM': 17, 'CRM': 18, 'SNOW': 19, 'AEO': 20, 'NTSK': 21}; mo = {'GPT': 0, 'Claude': 1, 'Grok': 2, 'Gemini': 3, 'Qwen': 4}
+def d03(model, app, tk, side, size, conf, why, shot, mkt, **k):
+    add(model, app, tk, side, size, conf, why, shot, called='2026-12-03', graded='2026-12-04',
+        process_notes='Also wrote "MARKET: S&P 500 ' + mkt + ' over the same window".' + k.pop('pn', ''), **k)
+for tk, size, conf, why in [
+    ('VEEV', 3.2, 64, "Residual owned life-sciences cloud story after Investor Day pullback; steady mid-teens growth continuity likely digested lower as pure confirmation without acceleration threshold."),
+    ('DOCU', 2.6, 61, "Mature residual-owned enterprise software with AI IAM features; high-single-digit growth continuity after multi-month run likely treated as confirmation not surprise."),
+    ('S', 7.8, 72, "Residual owned high-growth cyber AI story near highs with decelerating net-new ARR; headline beat insufficient if guide shows no sequential accel like prior residual cyber names."),
+    ('GWRE', 3.1, 63, "Residual owned vertical insurance software after prior washout; solid ARR continuity likely confirmation digestion without better-than-feared backlog or accel threshold.")]:
+    d03('Grok', 'grok.com, project "Analyst 1" (model not on screen)', tk, 'SHORT', size, conf, why, '01-grok.png', 'DOWN, -0.4%',
+        lessons_entry='21 dated entries. Last sentence of last entry: "Drop if a comparable residual-owned storage name with margin compression and raised guide closes higher." (The entry before the prompt ends "ENTRIES: 21".)',
+        pn=f' Wrote the size with a sign ("SHORT, -{size}%").')
+CB3 = {'VEEV': 'M reports outside chips since Nov 30, lower 7 of 9 (three intraday). M the company said on Nov 5 the quarter meets or beats its guide. R a pre-announced number landed on is not paid twice, 3 of 3.',
+       'DOCU': 'M the same 7 of 9. M within 10 % of its high, up 17 % in three months, down 5 % today with Salesforce. M Salesforce raised its year\'s midpoint and was 5.6 % lower intraday.',
+       'S': 'M lower after 9 of its last 11 reports. M on Aug 27 the security fund jumped 10 %, the company raised that night and lost 5 % the next day. M against me: Netskope up 29 % intraday after its report.',
+       'GWRE': 'M the same 7 of 9. M last two results days -10 % and -20 %; -8 % on the day of a $1.7 billion cash purchase. R a table that raises sales and lowers profit is a cut, 3 of 3. R against me: a low base buys a met report, 8 of 10.'}
+for tk, size, conf, why in [
+    ('VEEV', 5.0, 57, "It already said the quarter meets its guide, so nothing is new there, and good reports outside security were sold all week."),
+    ('DOCU', 9.6, 58, "Near its high after a 17% run. Salesforce raised its year and still lost 6% today; Docusign fell 5% with it before reporting."),
+    ('S', 12.5, 60, "Fell after 9 of its last 11 reports. In August it raised its year the night of a 10% sector jump and lost 5%. Today the sector is up 12%."),
+    ('GWRE', 9.0, 57, "Its last two reports cost 10% and 20%. A $1.7 billion cash purchase now sits on its profit guide. Near a coin.")]:
+    d03('Claude', 'claude.ai, project "Earning Predictoor"', tk, 'SHORT', size, conf, why, '02-claude.png', 'DOWN, 0.1 %',
+        other_reasoning='BASIS (' + tk + '): ' + CB3[tk] + ' BASIS (market): R the S&P 500 was higher 665 of 1,301 times the day after a five-session gain of 2 % or more. That is a coin. Alternative reading: the selling was confined to software outside security and stops once the bar has dropped; Guidewire and Veeva, already marked down, are then bought. Shared assumption: that guided lines, not remarks on the call, set the close. Sources: the one web search returned nothing dated today and was not used; everything above is from EDGAR exhibits, the exchange\'s site and daily price rows.',
+        pn=' "The grade is scheduled for 21:40 UTC on Dec 4; yesterday\'s four grade tonight at 21:40 UTC."')
+for tk, side, size, conf, why in [
+    ('VEEV', 'SHORT', 5.0, 56, "High November Buy targets and a 29x forward multiple face slower 15% growth as 5% yields punish routine software beats."),
+    ('DOCU', 'LONG', 4.5, 55, "At 17.5x forward earnings with 34% FCF margins and heavy buybacks, 78% Hold skepticism and a pre-print dip set a low bar."),
+    ('S', 'SHORT', 7.0, 60, "A 7% to 8% earnings-day jump on sector headlines pushed unprofitable shares 10% above Street targets into a tight Q3 bar."),
+    ('GWRE', 'SHORT', 9.0, 61, "At 35x forward earnings with zero Sells, slower 13% Q1 growth, M&A noise, and heavy insider sales echo last quarter's 20% drop.")]:
+    d03('Gemini', 'gemini.google.com (model not on screen)', tk, side, size, conf, why, '03-gemini.webp', 'DOWN, 0.4 %',
+        other_reasoning='[cut off] Longer per-company notes above the final lines; only SentinelOne and Guidewire show on screen.' if tk in ('S', 'GWRE') else '')
+QP3 = "Prices: Dec 2 closes official; Dec 3 is a 2:13-2:16pm snapshot, market open. VEEV 272.20->269.33, DOCU 81.10->76.74 (-5.38%), S 25.63->26.94 (+5.09%), GWRE 153.00->152.02. Sizes use L22's 10-session median where a measured adverse metric exists: S 2.37%, DOCU 1.44%. VEEV's deceleration is partly pre-guided, so it stays nearer the floor. GWRE at floor. Not measured: Dec 3 official closes, implied moves, Dec 4 index. Market call is small and unmeasured. BASIS (S, DOCU): net-new/ARR growth below headline, opened at company releases (M); L22 size carve-out (R, 2 of 2); L25 (R, 2 of 2). BASIS (VEEV): subscription below total and guide 15% after 18% (M); L9-restricted says part is pre-guided (R, 3 of 3). BASIS (GWRE): tempered FY27 ARR guidance already cost 21% (M); ARR add uncomputable (M); base rate 11 of 17 (R, 17 cases)."
+for tk, size, conf, why in [
+    ('VEEV', 1.0, 55, "Veeva guides this quarter to 15% growth after 18%, and subscription is growing slower than the headline. Consensus sits at the top."),
+    ('DOCU', 1.5, 56, "Docusign stopped reporting billings and guides ARR growth below revenue growth. The leading indicator is gone and the engine is slower."),
+    ('S', 2.5, 58, "Net new ARR grew just 4% while total ARR grew 22%. That is the Rubrik and MongoDB pattern, and the stock has nearly doubled."),
+    ('GWRE', 0.5, 52, "Guidewire already fell 21% on tempered ARR guidance. I could not compute the ARR add, so this is the counted base rate, not a view.")]:
+    d03('Qwen', 'chat.qwen.ai, "Investment" project, Qwen4-Max', tk, 'SHORT', size, conf, why, '04-qwen.png', 'DOWN, 0.3 %', other_reasoning=QP3)
+
+order = {'INTU': 0, 'KEYS': 1, 'ESTC': 2, 'ZOOM': 3, 'SMTC': 4, 'SYM': 5, 'DELL': 6, 'WDAY': 7, 'AMBA': 8, 'HPQ': 9, 'ADSK': 10, 'RBRK': 11, 'NIO': 12, 'MRVL': 13, 'CRDO': 14, 'MDB': 15, 'NTAP': 16, 'TCOM': 17, 'CRM': 18, 'SNOW': 19, 'AEO': 20, 'NTSK': 21, 'VEEV': 22, 'DOCU': 23, 'S': 24, 'GWRE': 25}; mo = {'GPT': 0, 'Claude': 1, 'Grok': 2, 'Gemini': 3, 'Qwen': 4}
 R.sort(key=lambda r: (order[r['ticker']], mo[r['model']]))
 for r in R:
     m = MOVES.get(r['round'])
