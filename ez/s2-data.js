@@ -18,7 +18,7 @@ var S2_SHEET=[
  ["127", "CRDO", "12/01/26", "UP", "7", "DOWN", "8", "DOWN", "3.4", "DOWN", "5.5", "UP", "0.5", "12/02/26", "-3.42", "Information Technology"],
  ["128", "MDB", "12/01/26", "UP", "8", "UP", "7", "DOWN", "2.2", "DOWN", "8.5", "UP", "0.5", "12/02/26", "-19.38", "Information Technology"],
  ["129", "NTAP", "12/01/26", "UP", "5", "UP", "3.5", "DOWN", "2.1", "UP", "5", "UP", "0.5", "12/02/26", "-6.78", "Information Technology"],
- ["130", "TCOM", "12/01/26", "DOWN", "4", "UP", "3", "DOWN", "2.8", "UP", "4", "UP", "0.5", "12/02/26", "", "Consumer Discretionary"],
+ ["130", "TCOM", "12/01/26", "DOWN", "4", "UP", "3", "DOWN", "2.8", "UP", "4", "UP", "0.5", "12/02/26", "0.73", "Consumer Discretionary"],
  ["131", "CRM", "12/02/26", "UP", "3", "DOWN", "9.4", "DOWN", "2.4", "UP", "4.5", "UP", "0.5", "12/03/26", "-4.93", "Information Technology"],
  ["132", "SNOW", "12/02/26", "UP", "6", "DOWN", "12.7", "DOWN", "2.8", "DOWN", "7.5", "UP", "0.5", "12/03/26", "-5.07", "Information Technology"],
  ["133", "AEO", "12/02/26", "UP", "2", "DOWN", "13.1", "DOWN", "2.1", "DOWN", "7", "UP", "0.5", "12/03/26", "-2.67", "Consumer Discretionary"],
