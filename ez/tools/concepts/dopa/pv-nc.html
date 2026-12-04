@@ -1,0 +1,178 @@
+<!doctype html><html><head><meta charset="utf-8"><title>PV C Depth</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@600;700;800&display=swap">
+<style>
+/* Take C "Depth" (2026-12-02): one continuous camera move through a lit 3D field. The floor grid is the stock's price today; each AI's call
+   is a lit slab standing on a beam: LONG slabs rise on the right, SHORT slabs sink below the floor on the left, the beam as long as the
+   called move. The camera flies past and lands square on each slab while its words are read, then pulls back over the whole field on the
+   bed's second drop: 3 v 2. Text is laid out at its landed size (scale 1 when landed), never grown with scale() under perspective. */
+#stage{position:absolute;inset:0;perspective:1400px;perspective-origin:540px 675px;overflow:hidden;
+  background:radial-gradient(120% 70% at 50% 46%,#0d1726 0%,#060a14 55%,#03050b 100%)}
+#world{position:absolute;left:540px;top:675px;width:0;height:0;transform-style:preserve-3d}
+#world *{transform-style:preserve-3d}
+.o{position:absolute;left:0;top:0}
+/* the floor: today's price, a glowing grid at y = 0 */
+#floor{position:absolute;left:-2600px;top:-7000px;width:5200px;height:9400px;
+  background:
+   repeating-linear-gradient(90deg,rgba(150,190,255,.22) 0 3px,transparent 3px 260px),
+   repeating-linear-gradient(0deg,rgba(150,190,255,.22) 0 3px,transparent 3px 260px);
+  -webkit-mask-image:radial-gradient(48% 50% at 50% 55%,#000 30%,transparent 92%);mask-image:radial-gradient(48% 50% at 50% 55%,#000 30%,transparent 92%)}
+#axis{position:absolute;left:-8px;top:-7000px;width:16px;height:9400px;background:linear-gradient(0deg,transparent,rgba(253,188,42,.28) 20%,rgba(253,188,42,.28) 80%,transparent)}
+/* the slabs */
+.cd{position:absolute;width:860px;height:600px;margin:-300px 0 0 -430px;border-radius:30px;padding:46px 54px 40px;
+  background:linear-gradient(160deg,#18233a 0%,#0e1628 48%,#090f1c 100%);color:#f8f0d9;overflow:hidden;backface-visibility:hidden}
+.cd::before{content:'';position:absolute;inset:0;border-radius:30px;border:4px solid var(--sc);box-shadow:inset 0 0 90px -20px var(--sc)}
+.cd .lt{position:absolute;inset:-40% -60%;background:linear-gradient(100deg,transparent 40%,rgba(255,255,255,.16) 50%,transparent 60%);pointer-events:none}
+.cd .hd{display:flex;align-items:center;gap:26px;height:110px}
+.cd .hd .pvm{box-shadow:0 0 0 4px rgba(248,240,217,.18)}
+.cd .nm{font:800 76px/1 Unbounded,sans-serif;letter-spacing:-.02em}
+.cd .sd{display:flex;align-items:baseline;gap:22px;margin-top:38px;white-space:nowrap}
+.cd .sw{font:900 100px/1 Unbounded,sans-serif;letter-spacing:-.02em;color:var(--sc)}
+.cd .sz{font:700 72px/1 Unbounded,sans-serif;color:var(--sc)}
+.cd .cf{font:800 38px/1 Manrope,sans-serif;margin-top:22px;color:#cfd7e6;letter-spacing:.01em}
+.cd .cl{font:800 50px/1.16 Manrope,sans-serif;margin-top:32px;color:#f8f0d9;letter-spacing:-.005em}
+.cd .hw i{color:#1a1300}
+/* the beam from the floor to the slab: its length is the called move */
+.bm{position:absolute;width:14px;margin-left:-7px;border-radius:7px}
+.pool{position:absolute;width:1100px;height:700px;margin:-350px 0 0 -550px;border-radius:50%}
+/* the title plate */
+#tt{position:absolute;width:1000px;height:640px;margin:-320px 0 0 -500px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;text-align:center;backface-visibility:hidden}
+#tt .pvc{box-shadow:0 18px 60px rgba(0,161,224,.45)}
+#tt b{font:900 90px/1 Unbounded,sans-serif;letter-spacing:-.03em}
+#tt span{font:700 44px/1.2 Manrope,sans-serif;color:#cfd7e6}
+#tt em{font:700 40px/1 Unbounded,sans-serif;font-style:normal;color:#fdbc2a;letter-spacing:.02em}
+.dt{position:absolute;width:8px;height:8px;margin:-4px;border-radius:50%;background:#bcd4ff}
+/* the HUD: company row under the bug, the tally at the foot */
+#co{position:absolute;left:54px;top:146px;display:flex;align-items:center;gap:20px;z-index:60}
+#co .pvc{box-shadow:0 4px 18px rgba(0,0,0,.5)}
+#co b{font:800 44px/1 Unbounded,sans-serif;letter-spacing:-.02em}
+#co span{font:700 30px/1 Manrope,sans-serif;color:#cfd7e6;margin-left:6px}
+#ty{position:absolute;left:54px;right:54px;bottom:54px;height:96px;display:flex;justify-content:space-between;align-items:center;z-index:60}
+#ty .s{display:flex;align-items:center;gap:20px;font:900 44px/1 Unbounded,sans-serif}
+#ty .s i{font-style:normal;display:inline-grid;place-items:center;min-width:96px;height:96px;border-radius:22px;font:900 60px/1 Unbounded,sans-serif;color:#04070e}
+#ty .v{font:700 36px/1 Unbounded,sans-serif;color:#8a95ab}
+#big{position:absolute;left:0;right:0;top:575px;text-align:center;z-index:62;opacity:0}
+#big .n{display:flex;justify-content:center;align-items:center;gap:44px}
+#big .n div{display:flex;flex-direction:column;align-items:center;gap:6px}
+#big .n b{font:900 150px/1 Unbounded,sans-serif;letter-spacing:-.04em}
+#big .n small{font:900 44px/1 Unbounded,sans-serif;letter-spacing:.02em}
+#big .n em{font:700 60px/1 Unbounded,sans-serif;font-style:normal;color:#8a95ab}
+#big .n div{flex-direction:row!important;align-items:center!important;gap:20px!important}
+#gr{position:absolute;left:0;right:0;top:1110px;text-align:center;z-index:62;font:800 50px/1.15 Manrope,sans-serif;color:#f8f0d9;opacity:0}
+#gr small{display:block;font:700 34px/1 Manrope,sans-serif;color:#fdbc2a;margin-top:16px}
+#vig{position:absolute;inset:0;z-index:50;pointer-events:none;background:radial-gradient(90% 75% at 50% 50%,transparent 55%,rgba(0,0,0,.55) 100%)}
+#topfade{position:absolute;left:0;right:0;top:0;height:250px;z-index:55;background:linear-gradient(#03050b 0%,rgba(3,5,11,.85) 55%,transparent)}
+#botfade{position:absolute;left:0;right:0;bottom:0;height:220px;z-index:55;background:linear-gradient(0deg,#03050b 0%,rgba(3,5,11,.8) 55%,transparent)}
+</style></head><body>
+<div id="stage"><div id="world"></div></div>
+<div id="vig"></div><div id="topfade"></div><div id="botfade"></div>
+<div id="bugw"></div><div id="co"></div><div id="ty"></div><div id="big"></div><div id="gr"></div>
+<canvas id="grain"></canvas>
+<script src="w6/nt/pv/pv.js"></script>
+<script>
+const G = PV.grid(174, 0), B = G.B, { cl, n, lerp, eio, eo, eo5 } = PV;
+// the film in beats: title, five slabs (GPT's clause is the longest, so its slot is one beat longer), the pull-back on drop 2, the end
+const OPEN = 7, SLOT = [15, 13, 13, 13, 16], FLY = 2.6, TAIL = 17;
+// the formation after the pull-back: LONG row up top, SHORT row below the floor line, seen at scale SC from the end camera
+const SC = .40, ZE = -3000, DZ = 1400 / SC - 1400;
+const form = i => { const x = ord[i], L = x.side === 'LONG', same = ord.filter(y => y.side === x.side), j = same.indexOf(x), m = same.length;
+  const sx = (j - (m - 1) / 2) * (L ? 358 : 380), sy = L ? -300 - x.call * 4 : 250 + x.call * 2;
+  return { x: sx / SC, y: sy / SC, z: ZE - DZ - Math.abs(j - (m - 1) / 2) * 260, a: -(j - (m - 1) / 2) * 10 } };
+let ord, T, els = [], pulse, grain, P = [];
+const DEG = Math.PI / 180;
+// where each slab stands: alternate sides down the corridor; LONG right and up, SHORT left and down, height = 150 + 40 x the move
+const place = (x, i) => { const L = x.side === 'LONG', h = 150 + 40 * x.call; return { x: L ? 470 : -470, y: L ? -h : h, z: -1000 - 1150 * i, a: L ? -22 : 22, h, L } };
+// the camera: focus point F (shown at scale 1 in the middle of the frame), yaw a, pitch p, world scale k, perspective d
+const cam = (F, a, p = 0, k = 1) => `rotateX(${p}deg) rotateY(${a}deg) scale3d(${k},${k},${k}) translate3d(${-F[0]}px,${-F[1]}px,${-F[2]}px)`;
+const mix = (A, Bv, x) => A.map((v, j) => lerp(v, Bv[j], x));
+(async () => {
+  await PV.load('CRM');
+  ord = PV.alt();
+  const W = PV.$('#world');
+  // floor, axis, dust
+  let h = `<div class="o" style="transform:rotateX(90deg)"><div id="floor"></div></div>`;
+  for (let i = 0; i < 90; i++) { const x = (PV.rnd(i) - .5) * 3400, y = (PV.rnd(i + 99) - .5) * 1800, z = 1200 - PV.rnd(i + 7) * 7600; h += `<div class="o dt" data-i="${i}" style="transform:translate3d(${x.toFixed(0)}px,${y.toFixed(0)}px,${z.toFixed(0)}px);opacity:${(.25 + .6 * PV.rnd(i + 3)).toFixed(2)}"></div>` }
+  // title plate
+  h += `<div class="o" id="ttw" style="transform:translate3d(0,0,0)"><div id="tt">${PV.coLogo(200)}<b>${PV.esc(PV.co.co)}</b><span>${PV.esc(PV.reports)}</span><em>${ord.length} AIs predict</em></div></div>`;
+  ord.forEach((x, i) => { const q = place(x, i); P.push(q); const sc = PV.side(x);
+    h += `<div class="o slab" data-i="${i}"><div class="o pool" style="transform:translate3d(${q.x}px,0,${q.z}px) rotateX(90deg);background:radial-gradient(closest-side,${sc}55,${sc}00)"></div>
+      <div class="o bmw"><div class="bm" style="background:linear-gradient(${q.L ? 0 : 180}deg,${sc}00,${sc})"></div></div>
+      <div class="o cdw"><div class="cd" style="--sc:${sc}"><i class="lt"></i>
+        <div class="hd">${PV.mark(x.k, 110)}<b class="nm">${PV.esc(x.name)}</b></div>
+        <div class="sd"><b class="sw">${x.side}</b><b class="sz">${PV.mv(x)}</b></div>
+        <div class="cf">${x.conf}% confident</div>
+        <div class="cl">${PV.words(x.clause)}</div></div></div></div>` });
+  W.innerHTML = h; els = PV.$$('.slab');
+  PV.$('#bugw').innerHTML = PV.bug();
+  PV.$('#co').innerHTML = `${PV.coLogo(64, .24)}<b>${PV.esc(PV.co.co)}</b><span>${PV.esc(PV.reports)}</span>`;
+  PV.$('#ty').innerHTML = `<div class="s" style="color:${PV.C.red}"><i style="background:${PV.C.red}">0</i>SHORT</div><div class="v">v</div><div class="s" style="color:${PV.C.green}">LONG<i style="background:${PV.C.green}">0</i></div>`;
+  PV.$('#big').innerHTML = `<div class="n"><div><b style="color:${PV.C.green}">${PV.nL}</b><small style="color:${PV.C.green}">LONG</small></div><em>v</em><div><b style="color:${PV.C.red}">${PV.nS}</b><small style="color:${PV.C.red}">SHORT</small></div></div>`;
+  PV.$('#gr').innerHTML = `${PV.graded}<small>${PV.co.gradeDay} at the close</small>`;
+  grain = PV.grain(PV.$('#grain'), .05); pulse = PV.pulse('120,170,255', '50% 52%', '80% 60%', .03, .12);
+  const starts = []; let b = OPEN; SLOT.forEach(s => { starts.push(b); b += s });
+  T = { starts, rev: b, end: b + 8, dur: b + TAIL };
+  const at = 26.55 - T.rev * B;   // the bed enters so its second drop lands on the pull-back
+  window.TL = { starts: starts.map(s => +(s * B).toFixed(3)), rev: +(T.rev * B).toFixed(3), end: +(T.end * B).toFixed(3), dur: +(T.dur * B).toFixed(3), drop1: +(12.41 - at).toFixed(3), at };
+  window.HOLD = ord.map((x, i) => ({ k: x.k, clause: x.clause, need: +PV.need(x.clause).toFixed(2), onScreen: +((SLOT[i] - FLY + .4 + (i < 4 ? 1 : -2.6)) * B).toFixed(2) }));
+  window.CUES = [[0.04, 'r11-swell', .12]];
+  ord.forEach((x, i) => { const s = starts[i] * B; CUES.push([s + .3 * B, 'sfx-whoosh', .12], [s + FLY * B, 'r11-thump', .1], [s + (FLY + .6) * B, 'sfx-lock', .07]) });
+  CUES.push([(T.rev - 3) * B, 'sfx-whoosh', .12], [T.rev * B, 'sfx-boom', .14], [(T.rev + 1.2) * B, 'r11-slide', .1], [T.end * B, 'sfx-bell', .1]);
+  window.MUSIC = { f: 'w8f-horns', at: +at.toFixed(4) }; window.DUR = +(T.dur * B).toFixed(3);
+  await PV.ready(['900 100px Unbounded', '800 50px Manrope', '700 30px Manrope']);
+  await PV.go();
+})();
+// the landed view of slab i: focus on its middle, yaw square to it
+// the camera stays nearer the floor than the slab, so a LONG slab sits high in the frame and a SHORT one low
+const land = (i, y) => { const q = P[i]; return { F: [q.x, y - cl(.4 * y, -125, 190), q.z], a: -q.a } };
+// a slab's current height: it rises (LONG) or sinks (SHORT) from the floor as the camera arrives
+const lift = (i, k) => { const q = P[i], s = n(k, starts0(i) - 3.2, starts0(i) + FLY + .6); return q.y * PV.back(cl(s), 1.1) };
+const starts0 = i => T.starts[i];
+window.R = t => {
+  const k = t / B; grain(t); pulse(k);
+  // camera
+  let F, a, p = 0, sk = 1, d = 1400;
+  const ys = ord.map((x, i) => lift(i, k));
+  const view = i => { const L = land(i, ys[i]); const own = k - T.starts[i]; // a slow push and sway while landed
+    return { F: [L.F[0] + Math.sin(own * .35) * 10, L.F[1] + Math.sin(own * .27) * 8, L.F[2] + 40 - own * 6], a: L.a + Math.sin(own * .3) * 1.2 } };
+  if (k < OPEN) { const v0 = [0, 30, 900], v1 = [0, 0, 120];
+    if (k < OPEN - FLY) { F = mix(v0, v1, eo(n(k, 0, OPEN - FLY))); a = 0 }
+    else { const f = eio(n(k, OPEN - FLY, OPEN)), L = view(0); F = mix(v1, L.F, f); F[2] += Math.sin(f * Math.PI) * 300; a = lerp(0, L.a, f) }
+  } else if (k < T.rev) { let i = T.starts.findLastIndex(s => s <= k); const own = k - T.starts[i];
+    const L = view(i);
+    if (i > 0 && own < FLY) { const f = eio(own / FLY), Pv = view(i - 1); F = mix(Pv.F, L.F, f); F[2] += Math.sin(f * Math.PI) * 420; a = lerp(Pv.a, L.a, f) }
+    else if (i === 0 && own < 0) { F = L.F; a = L.a } else { F = L.F; a = L.a }
+  } else {   // the pull-back: the camera backs away up the corridor while the five slabs close ranks into two rows
+    const f = eio(n(k, T.rev - 3, T.rev + 1.6)), L = view(4), w = k - T.rev;
+    const Fo = [Math.sin(w * .16) * 40, Math.sin(w * .21) * 22, ZE + w * 14], ao = Math.sin(w * .13) * 2.2;
+    F = mix(L.F, Fo, f); F[1] -= Math.sin(f * Math.PI) * 260; a = lerp(L.a, ao, f); p = Math.sin(f * Math.PI) * -9;
+  }
+  PV.$('#world').style.transform = cam(F, a, p, sk);
+  // title plate fades as the camera passes through it
+  PV.$('#ttw').style.opacity = cl(1 - n(k, OPEN - FLY + .5, OPEN - .5)).toFixed(3);
+  // slabs, beams, words
+  let nL = 0, nS = 0;
+  els.forEach((el, i) => { const q = P[i], x = ord[i], y = ys[i], h = Math.abs(y);
+    const fr = eio(n(k, T.rev - 2.8 + i * .2, T.rev + 1.2 + i * .2)), fm = form(i);
+    const cx = lerp(q.x, fm.x, fr), cy = lerp(y, fm.y, fr), cz = lerp(q.z, fm.z, fr), ca = lerp(q.a, fm.a, fr);
+    el.querySelector('.cdw').style.transform = `translate3d(${cx.toFixed(1)}px,${cy.toFixed(1)}px,${cz.toFixed(1)}px) rotateY(${ca.toFixed(2)}deg)`;
+    const ch = lerp(600, 330, eio(n(k, T.rev - 2.4, T.rev + .4))); const cdx = el.querySelector('.cd'); cdx.style.height = ch.toFixed(1) + 'px'; cdx.style.marginTop = (-ch / 2).toFixed(1) + 'px';
+    // slabs come out of the dark as the camera nears them (none behind the title plate)
+    el.style.opacity = (k >= T.rev - 3 ? 1 : cl(n(k, i ? T.starts[i] - 9 : OPEN - FLY, i ? T.starts[i] - 6 : OPEN - FLY + .6))).toFixed(3);
+    el.querySelector('.pool').style.opacity = el.querySelector('.bmw').style.opacity = cl(1 - fr).toFixed(3);
+    const bm = el.querySelector('.bmw'); bm.style.transform = `translate3d(${q.x}px,${(q.L ? y + 300 : 0).toFixed(1)}px,${q.z}px) rotateY(${q.a}deg)`;
+    bm.firstChild.style.height = Math.max(0, h - 300).toFixed(1) + 'px';
+    const s = T.starts[i], own = k - s, landed = n(own, FLY - .4, FLY + .4), rv = n(k, T.rev, T.rev + 3);
+    // the details read only while landed; in the overview each slab keeps its mark, name and side
+    el.querySelector('.cf').style.opacity = el.querySelector('.cl').style.opacity = (k < T.rev - 2.6 ? cl(.15 + .85 * landed) : cl(1 - n(k, T.rev - 2.6, T.rev - 1))).toFixed(3);
+    PV.sweep(el.querySelector('.cl'), n(own, FLY + .6, FLY + 6.5));
+    el.querySelector('.lt').style.transform = `translateX(${lerp(-60, 60, n(own, FLY - .2, FLY + 2.2))}%)`;
+    el.querySelector('.cd').style.boxShadow = `0 0 ${(60 + 80 * Math.exp(-3 * Math.max(0, own - FLY)) * (own >= FLY ? 1 : 0)).toFixed(0)}px ${PV.side(x)}${own >= FLY && k < T.rev ? '99' : '44'}`;
+    if (k >= s + FLY) x.side === 'LONG' ? nL++ : nS++ });
+  // HUD
+  const tys = PV.$$('#ty i'); tys[0].textContent = nS; tys[1].textContent = nL;
+  PV.$('#co').style.opacity = cl(n(k, OPEN - FLY, OPEN - .5)).toFixed(3);
+  PV.$('#ty').style.opacity = (cl(n(k, OPEN - .5, OPEN + 1)) * (1 - n(k, T.rev - 2.6, T.rev - 1.4))).toFixed(3);
+  const bi = n(k, T.rev, T.rev + .8); PV.$('#big').style.opacity = eo(bi).toFixed(3); PV.$('#big').style.transform = `translateY(${(1 - eo(bi)) * 40}px)`;
+  PV.$('#big').querySelectorAll('b').forEach(e => e.style.fontSize = (150 * (1 + .05 * Math.exp(-4 * ((((k - T.rev) % 1) + 1) % 1)))).toFixed(1) + 'px');
+  const gi = n(k, T.end, T.end + 1.2); PV.$('#gr').style.opacity = eo(gi).toFixed(3); PV.$('#gr').style.transform = `translateY(${(1 - eo(gi)) * 30}px)`;
+};
+</script></body></html>

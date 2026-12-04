@@ -1,0 +1,101 @@
+<!doctype html><meta charset="utf-8"><title>Feed release B</title>
+<!-- Feed release, take B "The Split" (2026-11-30): no phone, full bleed, on the horns bed (174 BPM, drop 12.41 s). SAME REPORT / FIVE AIs on the
+  beat; the five real NIO posts land one every four beats into a LONG column and a SHORT column, the counters ticking; on the drop the real In play
+  card from Upcoming slams in, 1 v 4; then the two sides' reasons, huge (Claude's lone LONG, Gemini's SHORT); end card THE FEED / Live now. -->
+<script src="rv.js"></script>
+<style>
+#gnd{position:absolute;inset:0;background:#040404}
+#gl,#gr{position:absolute;top:0;bottom:0;width:50%;opacity:0}
+#gl{left:0;background:radial-gradient(90% 60% at 30% 55%,rgba(3,200,112,.22),transparent 70%)}
+#gr{right:0;background:radial-gradient(90% 60% at 70% 55%,rgba(255,58,49,.2),transparent 70%)}
+#mid{position:absolute;left:540px;top:250px;bottom:90px;width:2px;margin-left:-1px;background:linear-gradient(transparent,rgba(248,240,217,.25) 12%,rgba(248,240,217,.25) 88%,transparent);transform-origin:50% 0;opacity:0}
+.hd{position:absolute;top:150px;width:540px;text-align:center;font:italic 900 72px/1 Kanit;letter-spacing:-.02em;opacity:0}
+.hd b{display:inline-block;min-width:1.1ch;margin-left:18px;font-variant-numeric:tabular-nums;color:#f8f0d9}
+#hL{left:0;color:#03c870}#hR{left:540px;color:#ff3a31}
+#fl{position:absolute;inset:0;background:#fff;opacity:0;mix-blend-mode:overlay;z-index:70}
+#big{position:absolute;left:0;right:0;top:0;text-align:center;font:italic 900 330px/1 Kanit;letter-spacing:-.04em;opacity:0;z-index:40;white-space:nowrap}
+#big .g{color:#03c870}#big .r{color:#ff3a31}#big i{font-style:italic;color:#f8f0d9;font-size:.45em;margin:0 .25em;vertical-align:.45em}
+#end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;z-index:60}
+#end img{width:140px;height:140px;margin-bottom:40px}
+#end h1{margin:0;font:italic 900 190px/.88 Kanit;letter-spacing:-.035em;color:#f8f0d9}
+#end .lv{display:flex;align-items:center;gap:18px;margin-top:30px;font:italic 800 66px/1 Kanit;color:#03c870}
+#end .lv i{width:22px;height:22px;border-radius:50%;background:#03c870}
+#end .u{margin-top:56px;font:700 34px/1 'Geist Mono';letter-spacing:.06em;color:rgba(248,240,217,.72)}
+.rvc{box-shadow:0 30px 70px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.06)}
+#ip{box-shadow:0 50px 120px rgba(0,0,0,.8),0 0 0 1.5px rgba(253,188,42,.35),0 0 80px rgba(253,188,42,.12);background:#0b0d0c}
+</style>
+<body>
+<div id="gnd"></div><div id="gl"></div><div id="gr"></div><div id="mid"></div>
+<div class="hd" id="hL">LONG<b>0</b></div><div class="hd" id="hR">SHORT<b>0</b></div>
+<div id="stg"></div><div id="big"></div><div id="fl"></div>
+<div id="end"><img src="logo.svg"><h1>THE FEED</h1><div class="lv"><i></i>Live now</div><div class="u">earningszn.xyz</div></div>
+<script>
+RV.init();
+const B = 60 / 174, D1 = 12.41, g = n => +(D1 - (35 - n) * B).toFixed(4), DUR = g(88);
+window.DUR = DUR; window.MUSIC = { f: 'w8f-horns', at: 0 };
+const ORDER = [['ChatGPT', 'S'], ['Claude', 'L'], ['Grok', 'S'], ['Gemini', 'S'], ['Qwen', 'S']];
+let cards = {}, ip, W1, W2;
+(async () => {
+  RV.bug(document.body); RV.grain(document.body); W1 = RV.words(document.body); W2 = RV.words(document.body);
+  const stg = RV.$('#stg');
+  for (const [n] of ORDER) cards[n] = await RV.card(stg, n, 'NIO');
+  ip = await RV.clip(stg, 'next', d => [...d.querySelectorAll('.lv-c')].find(e => /NIO/.test(e.textContent) && /Round 125/.test(e.textContent)), 430, 22); ip.id = 'ip';
+  window.CUES = [[g(0), 'r11-thump', .12], [g(2), 'r11-thump', .12], [g(4), 'r11-thump', .1], [g(6), 'r11-thump', .1]];
+  ORDER.forEach((_, i) => CUES.push([g(12 + 4 * i), 'sfx-stamp', .09], [g(12 + 4 * i) - .12, 'sfx-whoosh', .05]));
+  CUES.push([D1, 'r11-thump', .18], [g(43), 'sfx-whoosh', .07], [g(55), 'sfx-whoosh', .07], [g(67), 'r11-slide', .1], [g(76), 'r11-thump', .18]);
+  await RV.ready(['italic 900 92px Kanit', 'italic 800 66px Kanit', '800 30px Inter', '700 34px "Geist Mono"']);
+  window.R = R; R(0); window.READY = 1;
+})();
+// card slots: LONG column left, SHORT column right, scale 1.33, stacked from y0 with measured heights
+const SG = 1.33, CX = [270, 810], Y0 = 255, GAP = 18;
+function slots() { const y = [Y0, Y0], s = {}; ORDER.forEach(([n, side]) => { const c = side === 'L' ? 0 : 1, h = cards[n].H * SG; s[n] = [CX[c], y[c] + h / 2]; y[c] += h + GAP }); return s }
+function R(t) {
+  const sl = slots();
+  // 1. type on the beat
+  const sh = (w, txt, t0, t1, top) => { w.set(txt); w.style.top = top + 'px'; w.at(t, t0, t1) };
+  if (t < g(8)) { sh(W1, 'SAME REPORT', g(0), g(7.4), 520); sh(W2, '{y FIVE} AIs', g(2), g(7.4), 625) }
+  else if (t < g(12)) { sh(W1, 'FIVE CALLS', g(8), g(11.4), 520); sh(W2, '{g LONG} OR {r SHORT}', g(9), g(11.4), 625) }
+  else { W1.set(''); W2.set('') }
+  // 2. the split: grounds, divider, headers, the cards one every 4 beats
+  const sp = RV.eo(RV.seg(t, g(11.5), g(12.5))), post = RV.eio(RV.seg(t, D1 - .05, D1 + .5));
+  RV.$('#gl').style.opacity = RV.$('#gr').style.opacity = sp * (1 - .6 * post);
+  const md = RV.$('#mid'); md.style.opacity = sp * (1 - post); md.style.transform = `scaleY(${sp})`;
+  let nL = 0, nS = 0;
+  ORDER.forEach(([n, side], i) => { const t0 = g(12 + 4 * i), c = cards[n]; const k = RV.seg(t, t0 - .1, t0 + .32), land = t >= t0;
+    if (land) side === 'L' ? nL++ : nS++;
+    const [x, y] = sl[n]; const sx = side === 'L' ? -1 : 1;
+    // slam: drop from 1.18 with a little lateral offset, hard stop on the beat, then a settle
+    const e = RV.eo(k), settle = RV.seg(t, t0, t0 + .35);
+    let s = RV.lerp(1.2, 1, e) * (1 + .015 * Math.sin(settle * Math.PI) * (1 - settle)), o = RV.cl(k * 3);
+    // after the drop: dim and sink back
+    s *= 1 - .08 * post; o *= 1 - .75 * post;
+    // the reasons, huge: Claude at g39, Gemini at g43 (each comes forward from its own slot)
+    const zoom = n === 'Claude' ? RV.eio(RV.seg(t, g(43), g(44.5))) * (1 - RV.eio(RV.seg(t, g(54.4), g(55.4)))) : n === 'Gemini' ? RV.eio(RV.seg(t, g(55), g(56.5))) * (1 - RV.eio(RV.seg(t, g(66.4), g(67.4)))) : 0;
+    const fx = RV.lerp(x + sx * 30 * (1 - e), 540, zoom), fy = RV.lerp(y - 40 * (1 - e), 690, zoom), fs = RV.lerp(s, 2.75, zoom);
+    // the feed: from g67 every card takes its place in one column (the site's order), and the column glides up like a scroll
+    const fk = RV.eio(RV.seg(t, g(66.6) + i * .09, g(68.6) + i * .09));
+    let qx = fx, qy = fy, qs = fs, qo = Math.max(o, zoom);
+    if (fk > 0) { let y = 330; for (let j = 0; j < i; j++) y += cards[ORDER[j][0]].H * 1.18 + 20; const yy = y + c.H * 1.18 / 2 - 50 * RV.eio(RV.seg(t, g(69), g(76)));
+      qx = RV.lerp(fx, 540, fk); qy = RV.lerp(fy, yy, fk); qs = RV.lerp(fs, 1.18, fk); qo = RV.lerp(qo, 1, fk) * (1 - RV.eo(RV.seg(t, g(75.6), g(76.2)))) }
+    RV.put(c, qx, qy, qs, qo, 0); c.style.zIndex = zoom > 0 ? 30 : 1;
+    c.style.filter = post > 0 && zoom < .5 && fk <= 0 ? `blur(${4 * post * (1 - zoom * 2)}px)` : '' });
+  const hL = RV.$('#hL'), hR = RV.$('#hR'); hL.style.opacity = hR.style.opacity = sp * (1 - post * .85); hL.querySelector('b').textContent = nL; hR.querySelector('b').textContent = nS;
+  const bump = q => { const k = ORDER.findIndex((o, i) => o[1] === q && t >= g(12 + 4 * i) && t < g(12 + 4 * i) + .25); return k < 0 ? 1 : 1.12 };
+  hL.style.transform = `scale(${bump('L')})`; hR.style.transform = `scale(${bump('S')})`;
+  // 3. the drop: the real In play card, 1 v 4
+  const ik = RV.seg(t, D1 - .12, D1 + .1), iout = RV.eio(RV.seg(t, g(42.4), g(43.2)));
+  const isc = RV.lerp(3.4, 2.2, RV.eo(ik)) * (1 + .04 * RV.seg(t, D1, g(42.5)));
+  RV.put(ip, 540, 880 - 40 * iout, isc * (1 - .25 * iout), t < D1 - .12 ? 0 : RV.cl(ik * 4) * (1 - iout)); ip.style.zIndex = 35;
+  const bg = RV.$('#big'); bg.innerHTML = '<span class="g">1</span><i>v</i><span class="r">4</span>'; bg.style.top = '150px';
+  const bk = RV.seg(t, D1 - .05, D1 + .25); bg.style.opacity = t < D1 - .05 ? 0 : RV.cl(bk * 3) * (1 - iout); bg.style.transform = `scale(${RV.lerp(1.4, 1, RV.eo(bk))})`;
+  // the reason shots' headline
+  if (t >= g(43) && t < g(67)) { const left = t < g(55); sh(W1, left ? 'ONE SAYS {g LONG}' : 'FOUR SAY {r SHORT}', left ? g(43.3) : g(55.3), left ? g(54.4) : g(66.4), 175); sh(W2, 'HERE IS {y WHY}', left ? g(44.5) : g(56.5), left ? g(54.4) : g(66.4), 1060) }
+  else if (t >= g(67) && t < g(76)) { sh(W1, 'IN ONE {y FEED}', g(67.2), g(75.5), 175); W2.set('') }
+  // flash on the beats that matter
+  const fl = [D1, g(76)].reduce((m, x) => Math.max(m, t >= x ? 1 - RV.seg(t, x, x + .3) : 0), 0); RV.$('#fl').style.opacity = .35 * fl;
+  // 4. end card
+  const ek = RV.seg(t, g(76), g(77.2)), e = RV.$('#end'); e.style.opacity = RV.eo(ek); e.style.transform = `scale(${RV.lerp(1.12, 1, RV.eo(ek)) + .025 * RV.seg(t, g(77), DUR)})`;
+  if (t >= g(76.2)) { ORDER.forEach(([n]) => cards[n].style.opacity = 0); }
+  const lp = ((t - g(78)) / (B * 4)) % 1; e.querySelector('.lv i').style.boxShadow = t > g(78) ? `0 0 0 ${lp * 18}px rgba(3,200,112,${.5 * (1 - lp)})` : '';
+}
+</script>
