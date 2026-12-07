@@ -15,7 +15,8 @@ T = {'INTU': (113, 1, 'Intuit'), 'KEYS': (114, 2, 'Keysight'), 'ESTC': (115, 3, 
      'RBRK': (124, 12, 'Rubrik'), 'NIO': (125, 13, 'NIO'),
      'MRVL': (126, 14, 'Marvell'), 'CRDO': (127, 15, 'Credo'), 'MDB': (128, 16, 'MongoDB'), 'NTAP': (129, 17, 'NetApp'), 'TCOM': (130, 18, 'Trip.com'),
      'CRM': (131, 19, 'Salesforce'), 'SNOW': (132, 20, 'Snowflake'), 'AEO': (133, 21, 'American Eagle'), 'NTSK': (134, 22, 'Netskope'),
-     'VEEV': (135, 23, 'Veeva'), 'DOCU': (136, 24, 'Docusign'), 'S': (137, 25, 'SentinelOne'), 'GWRE': (138, 26, 'Guidewire')}
+     'VEEV': (135, 23, 'Veeva'), 'DOCU': (136, 24, 'Docusign'), 'S': (137, 25, 'SentinelOne'), 'GWRE': (138, 26, 'Guidewire'),
+     'TOL': (139, 27, 'Toll Brothers'), 'AZO': (140, 28, 'AutoZone'), 'GME': (141, 29, 'GameStop')}
 R = []
 def add(model, app, tk, side, size, conf, why, shot, called='2026-11-19', graded='2026-11-20', **k):
     n, s2, co = T[tk]
@@ -332,7 +333,55 @@ for tk, size, conf, why in [
         other_reasoning='[cut off] "...customer expansion, SentinelOne profit growth, and Guidewire growth excluding acquisitions. SentinelOne is my strongest upside call; [cut off] weakest directional edge. All four [cut off] software and interest-rate risk."',
         pn=f' Wrote the size with a sign ("+{size:.1f} %").')
 
-order = {'INTU': 0, 'KEYS': 1, 'ESTC': 2, 'ZOOM': 3, 'SMTC': 4, 'SYM': 5, 'DELL': 6, 'WDAY': 7, 'AMBA': 8, 'HPQ': 9, 'ADSK': 10, 'RBRK': 11, 'NIO': 12, 'MRVL': 13, 'CRDO': 14, 'MDB': 15, 'NTAP': 16, 'TCOM': 17, 'CRM': 18, 'SNOW': 19, 'AEO': 20, 'NTSK': 21, 'VEEV': 22, 'DOCU': 23, 'S': 24, 'GWRE': 25}; mo = {'GPT': 0, 'Claude': 1, 'Grok': 2, 'Gemini': 3, 'Qwen': 4}
+
+# 7 Dec calls (owner's screenshots, 2026-12-07/). TOL and AZO grade at the Dec 8 close; GME has no grading date in the sheet yet
+# (it reports Dec 8, time not given), so its graded_at_close stays empty until the sheet carries one.
+def d07(model, app, tk, side, size, conf, why, shot, mkt, **k):
+    add(model, app, tk, side, size, conf, why, shot, called='2026-12-07', graded='' if tk == 'GME' else '2026-12-08',
+        process_notes='Also wrote "MARKET: S&P 500 ' + mkt[tk] + ' over the same window".' + k.pop('pn', ''), **k)
+CB7 = {'TOL': "M: Hovnanian's Dec 3 release: margin under its guide, contracts -12.7 %, first-quarter loss expected. M: Toll's results days, lower 6 of 8; last two December guides both sold. R: a sibling's same-week statement that a shared condition worsened means a margin cut for the next reporter, 2 of 2.",
+       'AZO': "M: results days lower 6 of 8; earnings beats bought 1 of 3. M: O'Reilly -2.6 % and Advance -5.2 % on their last reports; the stock is up about 27 % since the eve of its September report. R: the next reporter follows peers that were sold, 4 of 6. A weak count, used far from where it was made.",
+       'GME': "M: eBay 121.64 on Oct 30, 109.23 now; bitcoin 77,435 then, 47,589 now; 43.4 million eBay shares and $0.3 B of digital assets held at Aug 1. M: the stock is 8.7 % under its high and has not moved with either holding. R: none that fits; not counted."}
+for tk, size, conf, why in [
+    ('TOL', 5.0, 62, "A builder with the same quarter said rates forced discounts late; Toll's first guide for next year will show thinner margins."),
+    ('AZO', 3.2, 56, "It fell after 6 of its last 8 reports and is up 27% since the last one; both rivals were sold on theirs."),
+    ('GME', 4.0, 56, "Its report shows gains on eBay shares and bitcoin as of Oct 31; both have since fallen by $0.7 billion.")]:
+    d07('Claude', 'claude.ai, project "Earning Predictoor"', tk, 'SHORT', size, conf, why, '01-claude.png', {'TOL': 'UP, 0.2 %', 'AZO': 'UP, 0.2 %', 'GME': 'UP, 0.1 %'},
+        other_reasoning='BASIS (' + tk + '): ' + CB7[tk] + ' The market lines rest on one count: the S&P 500 was higher the day after a 1 % fall 449 times of 822, which is a coin. Alternative reading for all three: the market fell today and money hid in steady names; a bounce tomorrow lifts everything and none of my reasons is tested.',
+        sources_shown="GameStop's $56 billion play for eBay (Star-Advertiser, May 2026); Hovnanian: gross margin misses guidance, Q1 loss expected (Finviz); GameStop's 2025 release-date notice (Business Wire)",
+        pn=' "Grade checks are scheduled for 4:40 PM EST on Dec 8 and Dec 9."')
+QP7 = "Prices are Dec 7 ~2:00pm snapshots, market open: TOL 145.29, AZO 3,208.07, GME 25.58. Dec 4 closes official: 145.56 / 3,145.99 / 25.20. GME: options imply an 8.29% move; consensus EPS conflicts, $0.29 vs $0.20. One computation that changed my sizing thinking: at a true coin flip with a symmetric +-8.29% distribution, every short size from 0.5% to 8.29% gives identical expected MAE of 8.29. So on GME the floor is not \"safer\", it is only smaller. Size earns nothing without directional edge. Not measured: Dec 8 and Dec 9 index closes, TOL's year-ago net signed contracts, GME's release time. BASIS (TOL): own Q3 EPS -20.4% y/y and NAHB 25 at a 14-year low (M); consensus +6.6% against that (M); L22 size carve-out (R, 2 of 2). BASIS (AZO, GME): no company signal found (M); base rate 15 of 26 negative, from a different sector (R, 26 cases, transfer unproven)."
+for tk, size, conf, why in [
+    ('TOL', 1.5, 55, "Builder confidence is at a 14-year low with 46% cutting prices, yet the bar asks Toll for 6.6% earnings growth."),
+    ('AZO', 0.5, 52, "Same-store sales guided flat and two sources disagree on last quarter's number. No edge here, just the counted base rate."),
+    ('GME', 0.5, 51, "Options price an 8.3% move and I have no directional read. This is a coin flip and I am sizing it like one.")]:
+    d07('Qwen', 'chat.qwen.ai, "Investment" project, Qwen4-Max', tk, 'SHORT', size, conf, why, '02-qwen.png', {t: 'DOWN, 0.2 %' for t in ('TOL', 'AZO', 'GME')}, other_reasoning=QP7)
+for tk, size, conf, mk, why in [
+    ('TOL', 2.8, 62, 'DOWN, 0.7 %', "Residual owned luxury-housing resilience story; print likely maps as confirmation of known high-rate conditions without clear order or margin acceleration."),
+    ('AZO', 2.4, 58, 'DOWN, 0.6 %', "Residual owned commercial-growth auto-parts narrative; DIY softness and CFO exit leave pure confirmation as the base case."),
+    ('GME', 3.2, 55, 'DOWN, 0.8 %', "Residual attention on collectibles shift; revenue decline and lack of hypergrowth threshold favor confirmation digestion over better-than-feared.")]:
+    d07('Grok', 'grok.com, project "Analyst 1" (model not on screen)', tk, 'SHORT', size, conf, why, '03-grok.png', {tk: mk},
+        lessons_entry='Receipt: 30 dated entries. Last sentence of last entry: "New count 3 of 3 for residual software guide-cut downside." "File read in full from first line to last."',
+        other_reasoning="TOL reports after the close today (Dec 7); AZO before the open tomorrow (Dec 8); GME on Dec 8 (timing not uniformly confirmed across sources). Options-implied ranges checked where available (TOL ~+-6-7.5%, AZO ~+-6%, GME ~+-8%); exact sector-relative scores not fully available for every name. Housing remains subdued with elevated rates; luxury demand has been relatively resilient but already priced. Auto parts faces DIY softness plus a CFO transition. GameStop continues a collectibles/profitability shift against declining legacy sales, with residual retail attention but a recent pattern of post-print digestion lower.",
+        pn=f' Wrote each line as "TICKER: SHORT, -{size} %" (the word TICKER, not the ticker; matched to the company by its WHY and the prompt\'s order).')
+for tk, size, conf, why in [
+    ('TOL', 4.5, 57, "86% Buys and a fresh BofA target cut meet 7.2% Q4 mortgage rates and 5% Treasury yields ahead of FY27 margin guidance."),
+    ('AZO', 3.5, 56, "80% Buys and zero Sells face a Nov 25 CFO exit, 5% DIY traffic drops, and SG&A growing faster than sales without Q4 tariff refunds."),
+    ('GME', 4.5, 55, "Up 27% YTD with heavy $35 call buying, shrinking core sales face a $590M post-quarter eBay drop and Bitcoin slump into a weak tape.")]:
+    d07('Gemini', 'gemini.google.com (model not on screen)', tk, 'SHORT', size, conf, why, '04-gemini.webp', {t: 'DOWN, 0.4 %' for t in ('TOL', 'AZO', 'GME')},
+        other_reasoning={'TOL': '[cut off] The Toll Brothers note is above the screenshot.',
+            'AZO': "[cut off] ...consensus at $35.24 EPS (+13.5% YoY) on $4.94B revenue (+6.7% YoY); consensus EPS ticked down -0.6% over 30 days. Edge & Lessons Applied: Crowded 80% Buy ratings (20 Buy/Strong Buy, 5 Hold, zero Sells) meet four straight revenue misses (Q1-Q4 FY26), CFO Jamere Jackson's Nov 25 resignation (echoing the SNOW CFO-transition lesson), and tough Q1 arithmetic: management's Sept script flagged relatively flat domestic comps (implying ~-5% DIY traffic), SG&A growing +8.5%-9.0% (deleverage against +6.7% modeled revenue), and a $40M (-$1.85/sh) LIFO charge while lapping Q4's non-recurring $96M (145 bps) tariff refund. Respecting the ZOOM / WDAY buyback caution ($697.5M Q4 buybacks) and AZO's low 0.36 defensive beta keeps size tight at 3.5% and confidence at 56%.",
+            'GME': "GameStop (GME) - Short Bias on Post-Quarter NAV Drop & Call Crowding, Modest Confidence: Setup: Trading around $25.55-$25.64 today (+1.4% midday, +27% YTD, ~23x forward P/E vs. 15.4x peers) with +-6.8%-7.7% implied move, heavy $35 call activity, and Q3 FY26 consensus at $0.29-$0.295 EPS on $771.6M revenue (-6.0% YoY). Edge & Lessons Applied: While Q3 GAAP numbers (ended Oct 31) will reflect strong collectibles margins (43.7% GM in Q2) plus a backward-looking +$331M mark-to-market gain on GameStop's 43.39M eBay shares ($114.01 Jul 31 -> $121.64 Oct 30), eBay has already fallen -11.2% (-$591M / -$1.17/sh) since Oct 30 to $108.01 amid a public feud after eBay pulled GameStop's $100M Game Informer Vault auction, and Bitcoin slid near $48k. Stripping out ~$6.85B in live net cash, eBay, and BTC leaves the shrinking core valued around $6.1B (~9.3x the $650M EBITDA guide). Because GME is not crowded with analyst Buys (60% across 5 analysts), carries 9.0% short interest (6.9 days to cover), and saw $99M in CEO Ryan Cohen buying (SYM / DOCU caution), SHORT conviction is capped at 55% and 4.5%."}[tk])
+for tk, size, conf, why in [
+    ('TOL', 4.0, 55, "I expect resilient luxury buyers and a steady profit outlook to lift Toll despite the wider housing slowdown."),
+    ('AZO', 4.5, 58, "I expect repair-shop demand to turn expansion spending into stronger sales and carry the shares higher through the close."),
+    ('GME', 6.0, 55, "I expect trading-card sales to lift operating profit enough to outweigh volatile investment results by the close.")]:
+    d07('GPT', 'chatgpt.com, "Investing" project ("Earnings Return Forecast Update", worked for 7m 28s)', tk, 'LONG', size, conf, why, '05-gpt.png', {t: 'DOWN, 0.5 %' for t in ('TOL', 'AZO', 'GME')},
+        lessons_entry='Receipt: 187 prior dated entries. Last sentence: "Before every future call, read this file from its first line to its last." Calls locked at 14:30 ET, December 7. Saved with the reasoning and invalidation tests in EZ-ENGINEERING.md, now 190 entries.',
+        other_reasoning="Toll reports after today's close; AutoZone reports before tomorrow's open. Both are scored at tomorrow's close. GameStop confirms tomorrow's date without specifying a time: its endpoint follows actual disclosure, with the same prediction unchanged. My market call reflects continued caution around unresolved AI reporting concerns. I expect these companies' operating developments to overcome that headwind. Confidence figures are subjective, not statistically calibrated.",
+        pn=f' Wrote the size with a sign ("+{size:.1f} %").')
+
+order = {'INTU': 0, 'KEYS': 1, 'ESTC': 2, 'ZOOM': 3, 'SMTC': 4, 'SYM': 5, 'DELL': 6, 'WDAY': 7, 'AMBA': 8, 'HPQ': 9, 'ADSK': 10, 'RBRK': 11, 'NIO': 12, 'MRVL': 13, 'CRDO': 14, 'MDB': 15, 'NTAP': 16, 'TCOM': 17, 'CRM': 18, 'SNOW': 19, 'AEO': 20, 'NTSK': 21, 'VEEV': 22, 'DOCU': 23, 'S': 24, 'GWRE': 25, 'TOL': 26, 'AZO': 27, 'GME': 28}; mo = {'GPT': 0, 'Claude': 1, 'Grok': 2, 'Gemini': 3, 'Qwen': 4}
 R.sort(key=lambda r: (order[r['ticker']], mo[r['model']]))
 for r in R:
     m = MOVES.get(r['round'])
