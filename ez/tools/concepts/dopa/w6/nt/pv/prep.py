@@ -20,6 +20,7 @@ CO = {'INTU': {'logo': 'data/co/INTU.svg', 'col': '#236cff', 'when': 'after the 
       'MRVL': {'logo': 'data/co/MRVL.png', 'col': '#111111', 'when': 'after the close'},
       'CRM': {'logo': 'data/co/CRM.png', 'col': '#00a1e0', 'when': 'after the close'},
       'DOCU': {'logo': 'data/co/DOCU.png', 'col': '#4c00ff', 'when': 'after the close'},
+      'GME': {'logo': 'data/co/GME.png', 'col': '#e4002b', 'when': '', 'rep': 'Reports Tuesday'},
       'RBRK': {'logo': 'data/co/RBRK.png', 'col': '#08b697', 'when': 'after the close'}, 'NIO': {'logo': 'data/co/NIO.png', 'col': '#111111', 'when': 'before the open', 'rep': 'Reports tomorrow before the open'},
       'WDAY': {'logo': 'data/co/WDAY.png', 'col': '#3069b5', 'when': 'after the close'}, 'AMBA': {'logo': 'data/co/AMBA.png', 'col': '#95c76b', 'when': 'after the close'},
       'HPQ': {'logo': 'data/co/HPQ.png', 'col': '#0096d6', 'when': 'after the close'}, 'ADSK': {'logo': 'data/co/ADSK.png', 'col': '#000000', 'when': 'after the close'}}
@@ -51,10 +52,12 @@ CL = {'INTU': {'GPT': 'Higher QuickBooks renewal prices', 'Claude': 'growth slow
               'Gemini': 'set a low bar without crowded Buys', 'Qwen': 'Salesforce guides cRPO about 14%'},
       'DOCU': {'GPT': 'Customers are expanding their spending', 'Claude': 'Near its high after a 17% run', 'Grok': 'continuity after multi-month run',
                'Gemini': 'a pre-print dip set a low bar', 'Qwen': 'Docusign stopped reporting billings'},
+      'GME': {'GPT': 'I expect trading-card sales to lift', 'Claude': 'both have since fallen by $0.7 billion', 'Grok': 'revenue decline and lack of hypergrowth',
+              'Gemini': 'a $590M post-quarter eBay drop', 'Qwen': 'a coin flip and I am sizing it like one'},
       'NIO': {'GPT': 'ES8 deliveries are slowing', 'Claude': '58% off its high', 'Grok': 'China EV recovery ownership',
               'Gemini': 'October deliveries sliding 15% YoY', 'Qwen': 'ONVO halved'}}
 strip = lambda s: ' ' + re.sub(r'\s+', ' ', re.sub(r'[.,;:!?"()]', ' ', s)).strip() + ' '
-day = lambda d: datetime.date.fromisoformat(d).strftime('%A')
+day = lambda d: datetime.date.fromisoformat(d).strftime('%A') if d else ''
 out = {'cos': {}, 'calls': [], 'marks': {k: marks[k] for k in ['GPT', 'CLAUDE', 'GROK', 'GEMINI', 'QWEN']}}
 for r in rows:
     t, m = r['ticker'], r['model']
