@@ -16,7 +16,8 @@ T = {'INTU': (113, 1, 'Intuit'), 'KEYS': (114, 2, 'Keysight'), 'ESTC': (115, 3, 
      'MRVL': (126, 14, 'Marvell'), 'CRDO': (127, 15, 'Credo'), 'MDB': (128, 16, 'MongoDB'), 'NTAP': (129, 17, 'NetApp'), 'TCOM': (130, 18, 'Trip.com'),
      'CRM': (131, 19, 'Salesforce'), 'SNOW': (132, 20, 'Snowflake'), 'AEO': (133, 21, 'American Eagle'), 'NTSK': (134, 22, 'Netskope'),
      'VEEV': (135, 23, 'Veeva'), 'DOCU': (136, 24, 'Docusign'), 'S': (137, 25, 'SentinelOne'), 'GWRE': (138, 26, 'Guidewire'),
-     'TOL': (139, 27, 'Toll Brothers'), 'AZO': (140, 28, 'AutoZone'), 'GME': (141, 29, 'GameStop')}
+     'TOL': (139, 27, 'Toll Brothers'), 'AZO': (140, 28, 'AutoZone'), 'GME': (141, 29, 'GameStop'),
+     'LULU': (142, 30, 'Lululemon'), 'SNPS': (143, 31, 'Synopsys'), 'CASY': (145, 33, "Casey's"), 'AVAV': (146, 34, 'AeroVironment')}  # R144 is Chewy (no calls sent)
 R = []
 def add(model, app, tk, side, size, conf, why, shot, called='2026-11-19', graded='2026-11-20', **k):
     n, s2, co = T[tk]
@@ -381,7 +382,55 @@ for tk, size, conf, why in [
         other_reasoning="Toll reports after today's close; AutoZone reports before tomorrow's open. Both are scored at tomorrow's close. GameStop confirms tomorrow's date without specifying a time: its endpoint follows actual disclosure, with the same prediction unchanged. My market call reflects continued caution around unresolved AI reporting concerns. I expect these companies' operating developments to overcome that headwind. Confidence figures are subjective, not statistically calibrated.",
         pn=f' Wrote the size with a sign ("+{size:.1f} %").')
 
-order = {'INTU': 0, 'KEYS': 1, 'ESTC': 2, 'ZOOM': 3, 'SMTC': 4, 'SYM': 5, 'DELL': 6, 'WDAY': 7, 'AMBA': 8, 'HPQ': 9, 'ADSK': 10, 'RBRK': 11, 'NIO': 12, 'MRVL': 13, 'CRDO': 14, 'MDB': 15, 'NTAP': 16, 'TCOM': 17, 'CRM': 18, 'SNOW': 19, 'AEO': 20, 'NTSK': 21, 'VEEV': 22, 'DOCU': 23, 'S': 24, 'GWRE': 25, 'TOL': 26, 'AZO': 27, 'GME': 28}; mo = {'GPT': 0, 'Claude': 1, 'Grok': 2, 'Gemini': 3, 'Qwen': 4}
+
+# 8 Dec calls (owner's screenshots, 2026-12-08/); all four grade at the Dec 9 close
+def d08(model, app, tk, side, size, conf, why, shot, mkt, **k):
+    add(model, app, tk, side, size, conf, why, shot, called='2026-12-08', graded='2026-12-09',
+        process_notes='Also wrote "MARKET: S&P 500 ' + mkt + ' over the same window".' + k.pop('pn', ''), **k)
+for tk, side, size, conf, why in [
+    ('LULU', 'LONG', 9.0, 57, "Holiday expectations are low. I expect enough profit stability to trigger a rebound, even with sales still falling."),
+    ('SNPS', 'LONG', 6.5, 60, "Design IP is recovering. I expect keeping next year's profit plan intact to reverse some of the recent selling."),
+    ('CASY', 'SHORT', 4.5, 56, "I expect weaker fuel profits and high costs to disappoint investors after the stock's recovery."),
+    ('AVAV', 'SHORT', 7.0, 54, "New orders need time to become profit. I expect weak near-term earnings and an unchanged annual outlook to disappoint.")]:
+    d08('GPT', 'chatgpt.com, "Investing" project ("Earnings Return Forecast Update")', tk, side, size, conf, why, '01-gpt.png', 'UP, 0.4 %',
+        other_reasoning={'AVAV': "AVAV: My least certain direction. The new orders are real, but their announcements do not establish near-term revenue conversion. Management previously flagged quarterly margin pressure. I forecast approximately $500m revenue, $0.35 adjusted EPS and unchanged annual guidance; I expect profit scrutiny to outweigh order enthusiasm by the close. Wrong-case test: annual revenue midpoint at least $2.225bn, together with adjusted EBITDA midpoint above $325m. The percentages below are judgmental closing-return estimates; confidence is subjective. Sector benchmarks fixed for review: XRT for LULU/CASY, IGV for SNPS, ITA for AVAV.",
+                        'CASY': "[cut off] ...Wrong-case test: annual EBITDA growth guidance of 12-14%, or quarterly fuel margin at least 44.5c alongside inside-sales comps of at least 4%. These are my thresholds. The percentages below are judgmental closing-return estimates; confidence is subjective."}.get(tk, '[cut off] Per-company notes above the screenshot. The percentages below are judgmental closing-return estimates; confidence is subjective.'),
+        pn=f' Wrote the size with a sign ("{"+" if side == "LONG" else "-"}{size:.1f} %").')
+CB8 = {'LULU': '[cut off] The Lululemon basis is above the screenshot (it ends "8 of 9.").',
+       'SNPS': 'M: chip fund -18.1 % against its 50-day average; Nvidia -30.6 % over 21 sessions. M: results days lower 6 of 8; four of the six falls followed beats. R: no call to rise in the AI trade while the chip fund is under its 50-day average, 0 of 3; dented since (2 of 4).',
+       'CASY': 'M: December results days since 2017, lower 7 of 9; two of the seven by under half a point. M: September: beat by 11.7 %, outlook unchanged, -14.2 %; three estimate cuts in four weeks. R: revisions leaning down were right 2 of 3. A short record.',
+       'AVAV': "M: December results days lower 7 of 8 since 2017, the last seven running (-2 % to -28 %). M: first quarter was 22 % of the year's revenue midpoint; the same quarter missed by 48 % a year ago. R: a seasonal count needs five cases and a mechanism; this is its first use to pick a side, not counted."}
+for tk, side, size, conf, why in [
+    ('LULU', 'LONG', 5.6, 52, "It already told us sales fall 10%; the stock lost 13% in a month, and the bar is its own low guide."),
+    ('SNPS', 'SHORT', 4.5, 58, "It sets next year's targets while chip stocks are breaking, and it fell after 6 of its last 8 reports."),
+    ('CASY', 'SHORT', 4.4, 56, "It fell after 7 of its last 9 December reports, and 14% last time on a big beat with no raise."),
+    ('AVAV', 'SHORT', 8.0, 64, "Its December report has closed lower seven years running, and its year leans on the second half.")]:
+    d08('Claude', 'claude.ai, project "Earning Predictoor"', tk, side, size, conf, why, '02-claude.png', 'UP, 0.1 %',
+        other_reasoning='BASIS (' + tk + '): ' + CB8[tk] + ' The market line rests on a coin: the S&P 500 was higher on 5,390 of 10,015 days.',
+        pn=' "A grade check is scheduled for 4:42 PM EST on Dec 9; yesterday\'s three are due at 4:40 PM EST today."')
+for tk, size, conf, why in [
+    ('LULU', 5.5, 56, "Americas sales shrank 12% after two guidance cuts, and a new CEO's first call risks a holiday reset with Q3 margins near 6.5%."),
+    ('SNPS', 6.0, 58, "96% Buy ratings and zero Sells face $10.8B Ansys debt, 1.66x interest coverage, and China chip curbs ahead of FY27 guidance."),
+    ('CASY', 5.0, 57, "At 33x earnings with zero Sells and recent target cuts, high whispers meet lower fuel margins and $90 oil squeezing Q3 spreads."),
+    ('AVAV', 6.5, 56, "At 31x flat FY27 EPS with 80% Buys and negative FCF, 70% back-end earnings and BlueHalo losses face Dec 11 shutdown risk.")]:
+    d08('Gemini', 'gemini.google.com (model not on screen)', tk, 'SHORT', size, conf, why, '03-gemini.webp', 'DOWN, 0.5 %',
+        other_reasoning={'CASY': "[cut off] ...Lessons Applied: Positioning is stretched at 77.3% Buys (17 Buy, 5 Hold, zero Sells) with <10% upside to the $788.05 consensus target and fresh target cuts from BofA ($875 -> $825, Dec 1) and RBC ($910 -> $825, Oct 15). Management already warned on Sept 9 that fuel margins slipped from 47.8c/gal in Q1 to the low-40s in August, and the late-Nov/Dec Brent crude spike near $90 threatens Q3-to-date retail fuel spread commentary. Respecting defensive prepared-food comps (+4.8%) and the $1B buyback authorization (VEEV / ZOOM caution), cap SHORT size at 5.0% / 57%.",
+                         'AVAV': "AeroVironment (AVAV) - Short Bias (KEYS / GWRE Back-End Risk, Capped for SYM Squeeze Risk): Setup: Trading Dec 8 midday at $101.86 (+2.28% on a $13M Air Force laser award; -75.0% off its $408.25 52W high; +-13.05% implied move). Q2 FY27 consensus expects $0.40-$0.43 non-GAAP EPS (-5.2% YoY) on $509.8M-$519.9M revenue (+7.9% YoY). Lessons Applied: Unlike SYM (20%+ revenue growth), AVAV is growing single digits (+5.7% Q1, +7.9% Q2E) yet trades at 31.3x flat-to-down FY27 EPS ($3.31 -> $3.25) with 80% Buys (20 of 25, zero Sells), negative GAAP operating margins in 4 of 5 quarters, negative TTM FCF, BlueHalo Space/Cyber swinging to -$8.9M Adj. EBITDA loss, and 70% of FY27 EPS back-end loaded into 2H (RBRK / GWRE drag). Shares already fell -10.43% after Q1's EPS beat and now face Friday's Dec 11 federal CR shutdown / Ukraine aid cliff. Respecting its $1.5B backlog (1.4x book-to-bill) and defense-headline squeeze risk (SYM / NTSK caution), cap SHORT size at 6.5% / 56%."}.get(tk, '[cut off] The per-company note is above the screenshot.'))
+GW8 = "Residual owned confirmation on mature apparel AI-EDA and c-store favors short digestion; AVAV post-washout order flow may clear better-than-feared."
+for tk, side, size in [('LULU', 'SHORT', 2.5), ('SNPS', 'SHORT', 2.0), ('CASY', 'SHORT', 1.6), ('AVAV', 'LONG', 2.9)]:
+    d08('Grok', 'grok.com, project "Analyst 1" (model not on screen)', tk, side, size, 63, GW8, '04-grok.png', 'DOWN, -0.3 %',
+        lessons_entry='"File fully read (261 lines). 30 dated resolution sections. Last sentence of final entry: New count 3 of 3 for residual software guide-cut downside."',
+        other_reasoning="LULU sits in a residual owned mature athletic-apparel decline narrative after repeated Americas softness, markdown pressure, and a CEO transition. The setup maps as pure confirmation of known weakness rather than a clear better-than-feared threshold; prior AEO-style mixed recovery names digested lower on similar prints, and the large washout has not fully reset ownership. SNPS carries residual ownership of the AI-EDA / design-tools infrastructure cycle after multi-quarter runs and the Ansys integration. Continuity of demand is already priced; lessons on residual AI-cycle names (KEYS, SMTC, CRDO, NVDA) show even solid beat-and-raise prints get treated as confirmation and digested lower when no sequential acceleration beyond known continuity is pre-flagged. CASY is a mature owned convenience/prepared-food growth story near higher valuations with a recent sell-on-print pattern; solid results without an incremental surprise threshold read as confirmation. AVAV is post large washout with residual defense/drone ownership lower after the multi-month decline; recent contract and backlog disclosures create a checkable order-flow conversion threshold that can be read as better-than-feared if management maps deliveries into the current year. Market window faces ongoing AI digestion risk and mixed macro ahead of the Fed. Direction on the three residual-owned confirmation setups is the higher-confidence signal; size stays inside recent implied ranges given systematic undershoots on pure confirmation.",
+        pn=f' Wrote one block for all four: the four sides with signed sizes ("{side}, {"+" if side == "LONG" else "-"}{size} %"), then one MARKET line, one CONFIDENCE (63 %) and one WHY shared by all four.')
+QP8 = "Not measured: Dec 8 official closes (rows are ~2:38pm snapshots, market open; the extractor called some of them closes and I overrode it); CASY and AVAV 10-session medians (too few rows returned); Dec 9 index; implied moves. [cut off above] ...with the Q4 consensus \"+13.5%\", so I built nothing on them. Dec 7 close 399.90 after -4.58% Dec 4 and -8.06% Nov 20. CASY: FY27 comps guided 2-5%, a wide band; consensus EPS $5.78. No adverse company fact found. BASIS (LULU): revenue -4% and two FY guidance cuts (M); consensus EPS 3.1% above its own guide top (M); L22 size carve-out (R, 2 of 2). BASIS (AVAV): backlog +37% vs revenue +6% (M); consensus near top of guide-implied Q2 band (M); base rate 15 of 26 (R, 26 cases). BASIS (SNPS, CASY): no adverse company fact found (M); base rate 15 of 26 negative, sector transfer unproven (R, 26 cases)."
+for tk, size, conf, why in [
+    ('LULU', 2.5, 57, "Lululemon cut its year twice, revenue is falling, and the Street's EPS sits above the company's own guide top."),
+    ('SNPS', 0.5, 52, "Synopsys is down sharply from October and I could not reconcile its growth figures. Base rate only, no company edge."),
+    ('CASY', 0.5, 52, "Casey's guides a wide 2-5% comp range and I found no adverse company fact. This is the counted base rate, not a view."),
+    ('AVAV', 0.5, 53, "Backlog is up 37% but the Street sits near the top of what the company's own half-year guide implies for this quarter.")]:
+    d08('Qwen', 'chat.qwen.ai, "Investment" project, Qwen4-Max', tk, 'SHORT', size, conf, why, '05-qwen.png', 'DOWN, 0.2 %', other_reasoning=QP8)
+
+order = {'INTU': 0, 'KEYS': 1, 'ESTC': 2, 'ZOOM': 3, 'SMTC': 4, 'SYM': 5, 'DELL': 6, 'WDAY': 7, 'AMBA': 8, 'HPQ': 9, 'ADSK': 10, 'RBRK': 11, 'NIO': 12, 'MRVL': 13, 'CRDO': 14, 'MDB': 15, 'NTAP': 16, 'TCOM': 17, 'CRM': 18, 'SNOW': 19, 'AEO': 20, 'NTSK': 21, 'VEEV': 22, 'DOCU': 23, 'S': 24, 'GWRE': 25, 'TOL': 26, 'AZO': 27, 'GME': 28, 'LULU': 29, 'SNPS': 30, 'CASY': 31, 'AVAV': 32}; mo = {'GPT': 0, 'Claude': 1, 'Grok': 2, 'Gemini': 3, 'Qwen': 4}
 R.sort(key=lambda r: (order[r['ticker']], mo[r['model']]))
 for r in R:
     m = MOVES.get(r['round'])
