@@ -27,7 +27,10 @@ const CO = { INTU: ['Intuit', 'co/INTU.svg', 'NASDAQ'], KEYS: ['Keysight', 'co/K
   MRVL: ['Marvell', 'co/MRVL.png', 'NASDAQ'], CRDO: ['Credo', 'co/CRDO.png', 'NASDAQ'], MDB: ['MongoDB', 'co/MDB.png', 'NASDAQ'],
   NTAP: ['NetApp', 'co/NTAP.png', 'NASDAQ'], TCOM: ['Trip.com', 'co/TCOM.png', 'NASDAQ'], CRM: ['Salesforce', 'co/CRM.png', 'NYSE'],
   SNOW: ['Snowflake', 'co/SNOW.png', 'NYSE'], AEO: ['American Eagle', 'co/AEO.png', 'NYSE'], NTSK: ['Netskope', 'co/NTSK.png', 'NASDAQ'],
-  VEEV: ['Veeva', 'co/VEEV.png', 'NYSE'], DOCU: ['Docusign', 'co/DOCU.png', 'NASDAQ'], S: ['SentinelOne', 'co/S.png', 'NYSE'], GWRE: ['Guidewire', 'co/GWRE.png', 'NYSE'] };
+  VEEV: ['Veeva', 'co/VEEV.png', 'NYSE'], DOCU: ['Docusign', 'co/DOCU.png', 'NASDAQ'], S: ['SentinelOne', 'co/S.png', 'NYSE'], GWRE: ['Guidewire', 'co/GWRE.png', 'NYSE'],
+  TOL: ['Toll Brothers', 'co/TOL.png', 'NYSE'], AZO: ['AutoZone', 'co/AZO.png', 'NYSE'], GME: ['GameStop', 'co/GME.png', 'NYSE'],
+  LULU: ['Lululemon', 'co/LULU.png', 'NASDAQ'], SNPS: ['Synopsys', 'co/SNPS.png', 'NASDAQ'], CHWY: ['Chewy', 'co/CHWY.png', 'NYSE'],
+  CASY: ["Casey's", 'co/CASY.png', 'NASDAQ'], AVAV: ['AeroVironment', 'co/AVAV.png', 'NASDAQ'] };
 const SYM = t => CO[t][3] || t;
 // TradingView is the source of truth for moves (owner, 2026-11-20: "TradingView is our source of truth that we all use"). When the sheet
 // has no move yet, the move is TradingView's close-to-close change for the day, read from the endpoint TradingView's own screener page
