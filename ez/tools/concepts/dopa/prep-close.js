@@ -30,7 +30,8 @@ const CO = { INTU: ['Intuit', 'co/INTU.svg', 'NASDAQ'], KEYS: ['Keysight', 'co/K
   VEEV: ['Veeva', 'co/VEEV.png', 'NYSE'], DOCU: ['Docusign', 'co/DOCU.png', 'NASDAQ'], S: ['SentinelOne', 'co/S.png', 'NYSE'], GWRE: ['Guidewire', 'co/GWRE.png', 'NYSE'],
   TOL: ['Toll Brothers', 'co/TOL.png', 'NYSE'], AZO: ['AutoZone', 'co/AZO.png', 'NYSE'], GME: ['GameStop', 'co/GME.png', 'NYSE'],
   LULU: ['Lululemon', 'co/LULU.png', 'NASDAQ'], SNPS: ['Synopsys', 'co/SNPS.png', 'NASDAQ'], CHWY: ['Chewy', 'co/CHWY.png', 'NYSE'],
-  CASY: ["Casey's", 'co/CASY.png', 'NASDAQ'], AVAV: ['AeroVironment', 'co/AVAV.png', 'NASDAQ'] };
+  CASY: ["Casey's", 'co/CASY.png', 'NASDAQ'], AVAV: ['AeroVironment', 'co/AVAV.png', 'NASDAQ'],
+  AVGO: ['Broadcom', 'co/AVGO.png', 'NASDAQ'], ADBE: ['Adobe', 'co/ADBE.png', 'NASDAQ'], CIEN: ['Ciena', 'co/CIEN.png', 'NYSE'], BIRK: ['Birkenstock', 'co/BIRK.png', 'NYSE'] };
 const SYM = t => CO[t][3] || t;
 // TradingView is the source of truth for moves (owner, 2026-11-20: "TradingView is our source of truth that we all use"). When the sheet
 // has no move yet, the move is TradingView's close-to-close change for the day, read from the endpoint TradingView's own screener page

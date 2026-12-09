@@ -21,6 +21,7 @@ CO = {'INTU': {'logo': 'data/co/INTU.svg', 'col': '#236cff', 'when': 'after the 
       'CRM': {'logo': 'data/co/CRM.png', 'col': '#00a1e0', 'when': 'after the close'},
       'DOCU': {'logo': 'data/co/DOCU.png', 'col': '#4c00ff', 'when': 'after the close'},
       'LULU': {'logo': 'data/co/LULU.png', 'col': '#d22030', 'when': 'after the close'},
+      'AVGO': {'logo': 'data/co/AVGO.png', 'col': '#cc092f', 'when': 'after the close'},
       'GME': {'logo': 'data/co/GME.png', 'col': '#e4002b', 'when': '', 'rep': 'Reports Tuesday'},
       'RBRK': {'logo': 'data/co/RBRK.png', 'col': '#08b697', 'when': 'after the close'}, 'NIO': {'logo': 'data/co/NIO.png', 'col': '#111111', 'when': 'before the open', 'rep': 'Reports tomorrow before the open'},
       'WDAY': {'logo': 'data/co/WDAY.png', 'col': '#3069b5', 'when': 'after the close'}, 'AMBA': {'logo': 'data/co/AMBA.png', 'col': '#95c76b', 'when': 'after the close'},
@@ -55,6 +56,8 @@ CL = {'INTU': {'GPT': 'Higher QuickBooks renewal prices', 'Claude': 'growth slow
                'Gemini': 'a pre-print dip set a low bar', 'Qwen': 'Docusign stopped reporting billings'},
       'LULU': {'GPT': 'Holiday expectations are low', 'Claude': 'the bar is its own low guide', 'Grok': 'confirmation on mature apparel',
                'Gemini': 'Americas sales shrank 12%', 'Qwen': 'Lululemon cut its year twice'},
+      'AVGO': {'GPT': 'ease fears about customer cuts', 'Claude': 'a higher guide from this far down', 'Gemini': 'three of four beats sold',
+               'Qwen': 'the stock still fell 14% from November'},  # Grok's 9 Dec call not in yet
       'GME': {'GPT': 'I expect trading-card sales to lift', 'Claude': 'both have since fallen by $0.7 billion', 'Grok': 'revenue decline and lack of hypergrowth',
               'Gemini': 'a $590M post-quarter eBay drop', 'Qwen': 'a coin flip and I am sizing it like one'},
       'NIO': {'GPT': 'ES8 deliveries are slowing', 'Claude': '58% off its high', 'Grok': 'China EV recovery ownership',
