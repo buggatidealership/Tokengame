@@ -432,7 +432,7 @@ for tk, size, conf, why in [
     d08('Qwen', 'chat.qwen.ai, "Investment" project, Qwen4-Max', tk, 'SHORT', size, conf, why, '05-qwen.png', 'DOWN, 0.2 %', other_reasoning=QP8)
 
 
-# 9 Dec calls (owner's screenshots, shown in chat; not saved as files); all four grade at the Dec 10 close. Grok's 9 Dec entry not in yet.
+# 9 Dec calls (owner's screenshots, shown in chat; not saved as files); all four grade at the Dec 10 close. 
 def d09(model, app, tk, side, size, conf, why, shot, mkt, **k):
     add(model, app, tk, side, size, conf, why, shot, called='2026-12-09', graded='2026-12-10',
         process_notes='Also wrote "MARKET: S&P 500 ' + mkt + ' over the same window".' + k.pop('pn', ''), **k)
@@ -454,6 +454,12 @@ for tk, side, size, conf, why in [
     ('CIEN', 'SHORT', 7.0, 60, "92% Buy ratings, fresh target cuts, and three 10%+ post-earnings drops face rolling off tariff refunds, supply caps, and Q4 cash drag."),
     ('BIRK', 'LONG', 5.5, 56, "Near 52-week lows at 12x to 14x forward EPS with 15% constant-currency growth, a weaker euro flips FY26 FX drag into a FY27 tailwind.")]:
     d09('Gemini', 'gemini.google.com (model not on screen)', tk, side, size, conf, why, '03-gemini.png', 'DOWN, 0.4 %')
+GW9 = "Residual owned AI-infra and mature software/consumer confirmation favors short digestion; no clear better-than-feared thresholds pre-flagged."
+for tk, size in [('AVGO', 2.1), ('ADBE', 1.7), ('CIEN', 2.3), ('BIRK', 1.4)]:
+    d09('Grok', 'grok.com, project "Analyst 1" (model not on screen)', tk, 'SHORT', size, 62, GW9, '04-grok.png', 'DOWN, -0.3 %',
+        lessons_entry='"File fully read (261 lines). 30 dated resolution sections. Last sentence of final entry: New count 3 of 3 for residual software guide-cut downside."',
+        other_reasoning="AVGO carries residual ownership of the AI custom-silicon / infrastructure cycle after a multi-month selloff on buildout skepticism. Prior prints that raised AI guidance still digested lower; continuity of strong AI semiconductor revenue maps as confirmation of an already-owned demand story rather than a clear sequential acceleration threshold beyond known targets. ADBE sits in residual ownership of a mature creative/productivity software story with AI add-ons after a large YTD washout and CEO transition. AI-first ARR growth is known; slowing RPO and competition leave no explicit better-than-feared acceleration pre-flagged, so a continuity print is more likely to be read as confirmation (consistent with residual software names that lacked raised midpoints or platform metric accel). CIEN holds residual ownership of the AI optical / data-center interconnect cycle. Demand and backlog expansion are already in the story; softer margin guidance and supply constraints make a solid print more likely to confirm continuity than to clear an incremental better-than-feared threshold. BIRK is a residual owned consumer/footwear growth narrative after a prior run and recent mixed prints. Core brand trends and FY27 guide sit without a clear sequential acceleration threshold, mapping to the apparel-style confirmation digestion seen on similar mature recovery setups. The market window faces ongoing AI-buildout skepticism. Direction on residual-owned confirmation setups is the higher-confidence signal; sizes stay modest given systematic undershoots on pure confirmation.",
+        pn=f' Wrote one block for all four: the four sides with signed sizes ("SHORT, -{size} %"), then one MARKET line, one CONFIDENCE (62 %) and one WHY shared by all four.')
 for tk, side, size, conf, why in [
     ('AVGO', 'SHORT', 0.5, 52, "Broadcom guided AI chip revenue up 236% and the stock still fell 14% from November. No company miss found, so base rate."),
     ('ADBE', 'SHORT', 1.5, 56, "A new CEO gives his first outlook tonight and the stock is down 5.5% into it after a 67% de-rating. Reset risk."),

@@ -57,7 +57,7 @@ CL = {'INTU': {'GPT': 'Higher QuickBooks renewal prices', 'Claude': 'growth slow
       'LULU': {'GPT': 'Holiday expectations are low', 'Claude': 'the bar is its own low guide', 'Grok': 'confirmation on mature apparel',
                'Gemini': 'Americas sales shrank 12%', 'Qwen': 'Lululemon cut its year twice'},
       'AVGO': {'GPT': 'ease fears about customer cuts', 'Claude': 'a higher guide from this far down', 'Gemini': 'three of four beats sold',
-               'Qwen': 'the stock still fell 14% from November'},  # Grok's 9 Dec call not in yet
+               'Qwen': 'the stock still fell 14% from November', 'Grok': 'no clear better-than-feared thresholds'},
       'GME': {'GPT': 'I expect trading-card sales to lift', 'Claude': 'both have since fallen by $0.7 billion', 'Grok': 'revenue decline and lack of hypergrowth',
               'Gemini': 'a $590M post-quarter eBay drop', 'Qwen': 'a coin flip and I am sizing it like one'},
       'NIO': {'GPT': 'ES8 deliveries are slowing', 'Claude': '58% off its high', 'Grok': 'China EV recovery ownership',
