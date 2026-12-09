@@ -17,7 +17,8 @@ T = {'INTU': (113, 1, 'Intuit'), 'KEYS': (114, 2, 'Keysight'), 'ESTC': (115, 3, 
      'CRM': (131, 19, 'Salesforce'), 'SNOW': (132, 20, 'Snowflake'), 'AEO': (133, 21, 'American Eagle'), 'NTSK': (134, 22, 'Netskope'),
      'VEEV': (135, 23, 'Veeva'), 'DOCU': (136, 24, 'Docusign'), 'S': (137, 25, 'SentinelOne'), 'GWRE': (138, 26, 'Guidewire'),
      'TOL': (139, 27, 'Toll Brothers'), 'AZO': (140, 28, 'AutoZone'), 'GME': (141, 29, 'GameStop'),
-     'LULU': (142, 30, 'Lululemon'), 'SNPS': (143, 31, 'Synopsys'), 'CASY': (144, 32, "Casey's"), 'AVAV': (145, 33, 'AeroVironment')}  # Chewy (no calls) left the sheet on 9 Dec
+     'LULU': (142, 30, 'Lululemon'), 'SNPS': (143, 31, 'Synopsys'), 'CASY': (144, 32, "Casey's"), 'AVAV': (145, 33, 'AeroVironment'),
+     'AVGO': (146, 34, 'Broadcom'), 'ADBE': (147, 35, 'Adobe'), 'CIEN': (148, 36, 'Ciena'), 'BIRK': (149, 37, 'Birkenstock')}  # Chewy (no calls) left the sheet on 9 Dec
 R = []
 def add(model, app, tk, side, size, conf, why, shot, called='2026-11-19', graded='2026-11-20', **k):
     n, s2, co = T[tk]
@@ -430,7 +431,37 @@ for tk, size, conf, why in [
     ('AVAV', 0.5, 53, "Backlog is up 37% but the Street sits near the top of what the company's own half-year guide implies for this quarter.")]:
     d08('Qwen', 'chat.qwen.ai, "Investment" project, Qwen4-Max', tk, 'SHORT', size, conf, why, '05-qwen.png', 'DOWN, 0.2 %', other_reasoning=QP8)
 
-order = {'INTU': 0, 'KEYS': 1, 'ESTC': 2, 'ZOOM': 3, 'SMTC': 4, 'SYM': 5, 'DELL': 6, 'WDAY': 7, 'AMBA': 8, 'HPQ': 9, 'ADSK': 10, 'RBRK': 11, 'NIO': 12, 'MRVL': 13, 'CRDO': 14, 'MDB': 15, 'NTAP': 16, 'TCOM': 17, 'CRM': 18, 'SNOW': 19, 'AEO': 20, 'NTSK': 21, 'VEEV': 22, 'DOCU': 23, 'S': 24, 'GWRE': 25, 'TOL': 26, 'AZO': 27, 'GME': 28, 'LULU': 29, 'SNPS': 30, 'CASY': 31, 'AVAV': 32}; mo = {'GPT': 0, 'Claude': 1, 'Grok': 2, 'Gemini': 3, 'Qwen': 4}
+
+# 9 Dec calls (owner's screenshots, shown in chat; not saved as files); all four grade at the Dec 10 close. Grok's 9 Dec entry not in yet.
+def d09(model, app, tk, side, size, conf, why, shot, mkt, **k):
+    add(model, app, tk, side, size, conf, why, shot, called='2026-12-09', graded='2026-12-10',
+        process_notes='Also wrote "MARKET: S&P 500 ' + mkt + ' over the same window".' + k.pop('pn', ''), **k)
+for tk, side, size, conf, why in [
+    ('AVGO', 'LONG', 6.5, 56, "I expect the next AI sales forecast to ease fears about customer cuts, despite lingering financing concerns."),
+    ('ADBE', 'LONG', 7.0, 55, "I expect durable subscription profits to outweigh AI fears, even with slower growth and heavier investment."),
+    ('CIEN', 'LONG', 8.0, 57, "I expect stronger shipments and a durable profit outlook to restore confidence after the selloff in optical networking shares."),
+    ('BIRK', 'LONG', 6.0, 55, "I expect steady growth and recovering margins to outweigh footwear worries after the recent selloff.")]:
+    d09('GPT', 'chatgpt.com, "Investing" project', tk, side, size, conf, why, '01-gpt.png', 'DOWN, 0.5 %')
+for tk, side, size, conf, why in [
+    ('AVGO', 'LONG', 4.5, 55, "A third under its high and down 8% this week; a higher guide from this far down has usually been bought."),
+    ('ADBE', 'SHORT', 4.0, 60, "Its own subscription target needs twice last quarter's new business, and a brand-new chief sets next year's goals."),
+    ('CIEN', 'SHORT', 6.5, 56, "Three beats with raises this year each closed 10% or more lower; next year's plan was already given in September."),
+    ('BIRK', 'LONG', 5.2, 52, "A third under its high after raising its year; the stronger dollar lifts next year's euro targets.")]:
+    d09('Claude', 'claude.ai, project "Earning Predictoor"', tk, side, size, conf, why, '02-claude.png', 'UP, 0.1 %')
+for tk, side, size, conf, why in [
+    ('AVGO', 'SHORT', 5.5, 58, "95% Buy ratings and three of four beats sold meet a 200 bps Q4 gross margin drop and OpenAI spend doubts into a $174B FY27 bar."),
+    ('ADBE', 'LONG', 5.0, 56, "Down 4% today to under 8x FY27 EPS with 79% Hold or Sell ratings and a $25B buyback, expectations look washed out before FY27 guidance."),
+    ('CIEN', 'SHORT', 7.0, 60, "92% Buy ratings, fresh target cuts, and three 10%+ post-earnings drops face rolling off tariff refunds, supply caps, and Q4 cash drag."),
+    ('BIRK', 'LONG', 5.5, 56, "Near 52-week lows at 12x to 14x forward EPS with 15% constant-currency growth, a weaker euro flips FY26 FX drag into a FY27 tailwind.")]:
+    d09('Gemini', 'gemini.google.com (model not on screen)', tk, side, size, conf, why, '03-gemini.png', 'DOWN, 0.4 %')
+for tk, side, size, conf, why in [
+    ('AVGO', 'SHORT', 0.5, 52, "Broadcom guided AI chip revenue up 236% and the stock still fell 14% from November. No company miss found, so base rate."),
+    ('ADBE', 'SHORT', 1.5, 56, "A new CEO gives his first outlook tonight and the stock is down 5.5% into it after a 67% de-rating. Reset risk."),
+    ('CIEN', 'SHORT', 0.5, 52, "Ciena is down 41% since October with backlog rising. I could not reconcile two backlog figures. Base rate, no edge."),
+    ('BIRK', 'SHORT', 0.5, 52, "Birkenstock raised its year but the FY27 guide is the event, and two sources disagree on the revenue bar.")]:
+    d09('Qwen', 'chat.qwen.ai, "Investment" project, Qwen4-Max', tk, side, size, conf, why, '05-qwen.png', 'DOWN, 0.2 %')
+
+order = {'INTU': 0, 'KEYS': 1, 'ESTC': 2, 'ZOOM': 3, 'SMTC': 4, 'SYM': 5, 'DELL': 6, 'WDAY': 7, 'AMBA': 8, 'HPQ': 9, 'ADSK': 10, 'RBRK': 11, 'NIO': 12, 'MRVL': 13, 'CRDO': 14, 'MDB': 15, 'NTAP': 16, 'TCOM': 17, 'CRM': 18, 'SNOW': 19, 'AEO': 20, 'NTSK': 21, 'VEEV': 22, 'DOCU': 23, 'S': 24, 'GWRE': 25, 'TOL': 26, 'AZO': 27, 'GME': 28, 'LULU': 29, 'SNPS': 30, 'CASY': 31, 'AVAV': 32, 'AVGO': 33, 'ADBE': 34, 'CIEN': 35, 'BIRK': 36}; mo = {'GPT': 0, 'Claude': 1, 'Grok': 2, 'Gemini': 3, 'Qwen': 4}
 R.sort(key=lambda r: (order[r['ticker']], mo[r['model']]))
 for r in R:
     m = MOVES.get(r['round'])
