@@ -18,7 +18,8 @@ T = {'INTU': (113, 1, 'Intuit'), 'KEYS': (114, 2, 'Keysight'), 'ESTC': (115, 3, 
      'VEEV': (135, 23, 'Veeva'), 'DOCU': (136, 24, 'Docusign'), 'S': (137, 25, 'SentinelOne'), 'GWRE': (138, 26, 'Guidewire'),
      'TOL': (139, 27, 'Toll Brothers'), 'AZO': (140, 28, 'AutoZone'), 'GME': (141, 29, 'GameStop'),
      'LULU': (142, 30, 'Lululemon'), 'SNPS': (143, 31, 'Synopsys'), 'CASY': (144, 32, "Casey's"), 'AVAV': (145, 33, 'AeroVironment'),
-     'AVGO': (146, 34, 'Broadcom'), 'ADBE': (147, 35, 'Adobe'), 'CIEN': (148, 36, 'Ciena'), 'BIRK': (149, 37, 'Birkenstock')}  # Chewy (no calls) left the sheet on 9 Dec
+     'AVGO': (146, 34, 'Broadcom'), 'ADBE': (147, 35, 'Adobe'), 'CIEN': (148, 36, 'Ciena'), 'BIRK': (149, 37, 'Birkenstock'),
+     'ORCL': (153, 41, 'Oracle')}  # Chewy (no calls) left the sheet on 9 Dec
 R = []
 def add(model, app, tk, side, size, conf, why, shot, called='2026-11-19', graded='2026-11-20', **k):
     n, s2, co = T[tk]
@@ -467,7 +468,26 @@ for tk, side, size, conf, why in [
     ('BIRK', 'SHORT', 0.5, 52, "Birkenstock raised its year but the FY27 guide is the event, and two sources disagree on the revenue bar.")]:
     d09('Qwen', 'chat.qwen.ai, "Investment" project, Qwen4-Max', tk, side, size, conf, why, '05-qwen.png', 'DOWN, 0.2 %')
 
-order = {'INTU': 0, 'KEYS': 1, 'ESTC': 2, 'ZOOM': 3, 'SMTC': 4, 'SYM': 5, 'DELL': 6, 'WDAY': 7, 'AMBA': 8, 'HPQ': 9, 'ADSK': 10, 'RBRK': 11, 'NIO': 12, 'MRVL': 13, 'CRDO': 14, 'MDB': 15, 'NTAP': 16, 'TCOM': 17, 'CRM': 18, 'SNOW': 19, 'AEO': 20, 'NTSK': 21, 'VEEV': 22, 'DOCU': 23, 'S': 24, 'GWRE': 25, 'TOL': 26, 'AZO': 27, 'GME': 28, 'LULU': 29, 'SNPS': 30, 'CASY': 31, 'AVAV': 32, 'AVGO': 33, 'ADBE': 34, 'CIEN': 35, 'BIRK': 36}; mo = {'GPT': 0, 'Claude': 1, 'Grok': 2, 'Gemini': 3, 'Qwen': 4}
+
+# 14 Dec calls (owner's screenshots, 2026-12-14/); Oracle grades at the Dec 15 close
+def d14(model, app, side, size, conf, why, shot, mkt, **k):
+    add(model, app, 'ORCL', side, size, conf, why, shot, called='2026-12-14', graded='2026-12-15',
+        process_notes='Also wrote "MARKET: S&P 500 ' + mkt + ' over the same window".' + k.pop('pn', ''), **k)
+d14('GPT', 'chatgpt.com, "Investing" project', 'LONG', 8.3, 56, "I expect Oracle to show it can keep building without another raise. That matters more than a small earnings beat.", '01-gpt.jpg', 'UP, 0.4 %',
+    other_reasoning="[cut off] Scenario table above the screenshot (financing relief 40%, initial relief fades 29% at -6.0%, financing shock 15% at -19.0%). These are subjective probabilities. The probability-weighted return is +1.61%. The competition prioritizes direction and then magnitude, so I am locking the median outcome of +8.3%. The downside remains substantial.",
+    pn=' Titled "Final submission - December 14 close to December 15 close"; wrote the size with a sign ("+8.3 %"). Files: ORCL-2026-12-14.html (interactive earnings model) and EZ-ENGINEERING.md.')
+d14('Claude', 'claude.ai, project "Earning Predictoor", Opus 4.8 High', 'SHORT', 7.0, 60, "Down 60% on its own debt and thin-margin fears, not with its sector; inside the AI trade that kind of name has been sold even on a beat.", '02-claude.jpg', 'DOWN, 0.3 %',
+    other_reasoning="BASIS - M: -60% under its high, far worse than its sector; FCF -$5B; FY27 reaffirmed Oct 28. O: previews want backlog conversion + non-OpenAI customers (S). R: inside-tape good prints sold 30/37; deep-base bounce needs a fall with the sector (Nvidia analog 2/2 sold); 5% run-in, 5/6 lower. Alternative (H): a genuinely strong, diversified backlog print answers both fears and the washed-out stock bounces hard - the deep-base case. I give a higher close 0.40.",
+    pn=' Wrote "TICKER:" in place of "ORCL:".')
+d14('Gemini', 'gemini.google.com, "Stock Picker", Neon High', 'SHORT', 6.5, 58, "90% Buys, eight target cuts, and a pre-print bounce face $28.5B CapEx burn, fading prepayments, and three sold beats in four quarters.", '03-gemini.jpg', 'DOWN, 0.3 %',
+    other_reasoning="[cut off] ...OpenAI (~45%-50% of $664B RPO) missed November enterprise ta[rgets] 42%, and S&P's BBB- rating leaves just +$3.6B debt headroom before 4.50x leverage. Low-Multiple Sizing Cap (CRDO / AEO): Because ORCL has already compressed from 25x to ~12.3x forward earnings ($8.10 FY27 guide) with heavy credit dread priced into 100% IV rank, any cleaner-than-feared Q2 FCF print or non-OpenAI cloud booking can trigger a sharp dip-buying bounce. Cap SHORT size well below the 15% implied move at 6.5 % and conviction at 58 %.")
+d14('Grok', 'grok.com, "Earnings Zeason" chat, Expert', 'SHORT', 4.2, 60, "Residual owned AI cloud narrative after washout; known growth and $664B RPO already out, cash burn and financing overhang not cleared, pure confirmation digests lower.", '04-grok.jpg', 'DOWN, 0.3 %',
+    other_reasoning="Oracle reports fiscal Q2 2027 after close tonight. Stock has washed out hard (~50% YTD, near lows after prior AI-cloud run). Residual ownership of the AI infrastructure / cloud growth narrative remains elevated despite the drawdown. Last quarter showed strong OCI growth (+121%), record RPO at $664B, and a beat, yet the close-to-close reaction was negative after an initial positive AH move as cash burn and capex ($28.5B, FCF ~-$5.4B) stayed in focus. Financing path, OpenAI concentration in the backlog, and conversion of contracted demand into cash are known and not yet cleared as better-than-feared. Matches residual-owned AI-cycle confirmation setups (KEYS, NTAP, CRM) where continuity prints digest lower even after washouts (NVDA lesson). Implied move ~+-13%. Lean short within the band. MARKET: S&P 500 DOWN, 0.3 % over the same window (today close -> tomorrow close). Today is mild down; residual risk-off after recent AI leadership and rate pressure is more likely to carry than reverse sharply in the reaction session.",
+    pn=' Wrote the size with a sign ("-4.2 %").')
+d14('Qwen', 'chat.qwen.ai, Qwen4-Max', 'LONG', 0.5, 52, "Oracle's backlog is a record 664 billion, growing 46% against 30% revenue growth. But its credit risk just hit a record.", '05-qwen.jpg', 'DOWN, 0.2 %',
+    other_reasoning="[cut off above] ...uncounted judgment - that is the exact error that cost me 34.34 points on AVAV. Cheapness at 8.8x is not part of my reason; L1 forbids it and it killed INTU. Prices: Dec 11 close 97.18 is official; the Dec 14 row of 99.83 is a 2:47pm snapshot, market open. No official pre-release close. 10-session median absolute move 2.37%; stock -32.9% from Oct 6. Not measured: Dec 14 close, Dec 15 index, cRPO split, Q2 free cash flow. BASIS: record RPO $664B growing 45.9% against revenue +30% (M); RPO growth rate decelerated 359%->46% and record CDS on Dec 4 with -9.44% that day (M); L30 side-picker (R, 3 of 3, record clause only - acceleration clause violated).")
+
+order = {'INTU': 0, 'KEYS': 1, 'ESTC': 2, 'ZOOM': 3, 'SMTC': 4, 'SYM': 5, 'DELL': 6, 'WDAY': 7, 'AMBA': 8, 'HPQ': 9, 'ADSK': 10, 'RBRK': 11, 'NIO': 12, 'MRVL': 13, 'CRDO': 14, 'MDB': 15, 'NTAP': 16, 'TCOM': 17, 'CRM': 18, 'SNOW': 19, 'AEO': 20, 'NTSK': 21, 'VEEV': 22, 'DOCU': 23, 'S': 24, 'GWRE': 25, 'TOL': 26, 'AZO': 27, 'GME': 28, 'LULU': 29, 'SNPS': 30, 'CASY': 31, 'AVAV': 32, 'AVGO': 33, 'ADBE': 34, 'CIEN': 35, 'BIRK': 36, 'ORCL': 37}; mo = {'GPT': 0, 'Claude': 1, 'Grok': 2, 'Gemini': 3, 'Qwen': 4}
 R.sort(key=lambda r: (order[r['ticker']], mo[r['model']]))
 for r in R:
     m = MOVES.get(r['round'])
