@@ -19,7 +19,8 @@ T = {'INTU': (113, 1, 'Intuit'), 'KEYS': (114, 2, 'Keysight'), 'ESTC': (115, 3, 
      'TOL': (139, 27, 'Toll Brothers'), 'AZO': (140, 28, 'AutoZone'), 'GME': (141, 29, 'GameStop'),
      'LULU': (142, 30, 'Lululemon'), 'SNPS': (143, 31, 'Synopsys'), 'CASY': (144, 32, "Casey's"), 'AVAV': (145, 33, 'AeroVironment'),
      'AVGO': (146, 34, 'Broadcom'), 'ADBE': (147, 35, 'Adobe'), 'CIEN': (148, 36, 'Ciena'), 'BIRK': (149, 37, 'Birkenstock'),
-     'ORCL': (153, 41, 'Oracle')}  # Chewy (no calls) left the sheet on 9 Dec
+     'ORCL': (153, 41, 'Oracle'),
+     'HEI': (154, 42, 'HEICO'), 'NDSN': (155, 43, 'Nordson'), 'WOR': (156, 44, 'Worthington Enterprises'), 'JBL': (157, 45, 'Jabil')}  # Chewy (no calls) left the sheet on 9 Dec
 R = []
 def add(model, app, tk, side, size, conf, why, shot, called='2026-11-19', graded='2026-11-20', **k):
     n, s2, co = T[tk]
@@ -487,7 +488,44 @@ d14('Grok', 'grok.com, "Earnings Zeason" chat, Expert', 'SHORT', 4.2, 60, "Resid
 d14('Qwen', 'chat.qwen.ai, Qwen4-Max', 'LONG', 0.5, 52, "Oracle's backlog is a record 664 billion, growing 46% against 30% revenue growth. But its credit risk just hit a record.", '05-qwen.jpg', 'DOWN, 0.2 %',
     other_reasoning="[cut off above] ...uncounted judgment - that is the exact error that cost me 34.34 points on AVAV. Cheapness at 8.8x is not part of my reason; L1 forbids it and it killed INTU. Prices: Dec 11 close 97.18 is official; the Dec 14 row of 99.83 is a 2:47pm snapshot, market open. No official pre-release close. 10-session median absolute move 2.37%; stock -32.9% from Oct 6. Not measured: Dec 14 close, Dec 15 index, cRPO split, Q2 free cash flow. BASIS: record RPO $664B growing 45.9% against revenue +30% (M); RPO growth rate decelerated 359%->46% and record CDS on Dec 4 with -9.44% that day (M); L30 side-picker (R, 3 of 3, record clause only - acceleration clause violated).")
 
-order = {'INTU': 0, 'KEYS': 1, 'ESTC': 2, 'ZOOM': 3, 'SMTC': 4, 'SYM': 5, 'DELL': 6, 'WDAY': 7, 'AMBA': 8, 'HPQ': 9, 'ADSK': 10, 'RBRK': 11, 'NIO': 12, 'MRVL': 13, 'CRDO': 14, 'MDB': 15, 'NTAP': 16, 'TCOM': 17, 'CRM': 18, 'SNOW': 19, 'AEO': 20, 'NTSK': 21, 'VEEV': 22, 'DOCU': 23, 'S': 24, 'GWRE': 25, 'TOL': 26, 'AZO': 27, 'GME': 28, 'LULU': 29, 'SNPS': 30, 'CASY': 31, 'AVAV': 32, 'AVGO': 33, 'ADBE': 34, 'CIEN': 35, 'BIRK': 36, 'ORCL': 37}; mo = {'GPT': 0, 'Claude': 1, 'Grok': 2, 'Gemini': 3, 'Qwen': 4}
+
+# 15 Dec calls (owner's screenshots, 2026-12-15/); HEICO, Nordson and Worthington report after the Dec 15 close, Jabil before the Dec 16 open; all grade at the Dec 16 close
+def d15(model, app, tk, side, size, conf, why, shot, mkt, **k):
+    add(model, app, tk, side, size, conf, why, shot, called='2026-12-15', graded='2026-12-16',
+        process_notes='Also wrote "MARKET: S&P 500 ' + mkt + ' over the same window".' + k.pop('pn', ''), **k)
+G, C, M, K, Q = ('chatgpt.com, "Investing" project', '01-gpt.png'), ('claude.ai, project "Earning Predictoor"', '02-claude.png'), ('gemini.google.com, "Stock Picker"', '03-gemini.webp'), ('grok.com, "Earnings Zeason" chat', '04-grok.png'), ('chat.qwen.ai, Qwen4-Max', '05-qwen.png')
+for tk, side, size, conf, why in [
+    ('JBL', 'LONG', 8.4, 58, "I expect Jabil to ship more AI server equipment at a profit and raise its full-year earnings forecast."),
+    ('HEI', 'LONG', 5.2, 59, "Demand for spare aircraft parts is strong. I expect those higher-margin sales to lift HEICO's profit faster than revenue."),
+    ('NDSN', 'LONG', 4.6, 55, "Chip and medical orders grew without longer delivery times. I expect those orders to lift sales early next year."),
+    ('WOR', 'SHORT', 6.4, 54, "I expect distributors to use up spare refrigerant cylinders before ordering more, outweighing gains from ceiling grids.")]:
+    d15('GPT', G[0], tk, side, size, conf, why, G[1], 'UP, 0.4 %', pn=' Predictions saved in EZ-ENGINEERING.md; "Confidence percentages are my subjective estimates."')
+for tk, side, size, conf, why in [
+    ('JBL', 'SHORT', 4.5, 57, "Last quarter it beat and raised the year and still fell 10%; the AI-hardware tape sells good prints, and it bounced into tonight."),
+    ('HEI', 'SHORT', 3.0, 53, "A ~30x aerospace compounder up 20% in three months at its high; a record is expected, so little left to pay for and room to fall."),
+    ('NDSN', 'LONG', 3.0, 54, "Bought 8% on its last print, options lean to calls, and its run is mild not stretched; no reason to short a steady beater here."),
+    ('WOR', 'SHORT', 4.0, 56, "A rate-sensitive building-products small-cap falling into its report with the options market paying up for puts; set up for a miss.")]:
+    d15('Claude', C[0], tk, side, size, conf, why, C[1], 'DOWN, 0.3 %', pn=' Wrote "TICKER:" before each ticker. Changed 7 files (JBL_2026-12-15.md, CALIBRATION.csv, STATEMENTS.md and 4 more).')
+for tk, side, size, conf, why in [
+    ('JBL', 'LONG', 5.5, 58, "Down 44% off highs to 13.6x FY27 EPS, Jabil's 5-hyperscaler AI ramp and Flex's guidance raise set up a relief bounce on a low Q2 bar."),
+    ('HEI', 'LONG', 3.5, 56, "Down 1.4% today with only 58% Buys, HEICO faces a conservative $1.65 bar below Q3's $1.67 as defense and aerospace margins stay strong."),
+    ('NDSN', 'LONG', 4.5, 60, "Backlog up 35% and booming chip-packaging demand face a conservative 6.8[cut off] FY27 EPS bar, with only 57% Buys after a 5% pullback to support."),
+    ('WOR', 'SHORT', 4.0, 56, "Street models sequential sales growth into winter despite Q2 moderation warnings, higher steel costs, and Q1's one-time tariff refund.")]:
+    d15('Gemini', M[0], tk, side, size, conf, why, M[1], 'UP, 0.3 %', other_reasoning="WOR (Q2 FY2027, after close Dec 15): trading at $54.20 (-1.49% today), -19.7% off its $67.54 52-week high, options imply +-7.37%. Consensus $0.71 EPS and $355.99M revenue; management guided for sequential Q2 moderation, an extra Q2 tax payment, higher steel costs; Q1 EPS flattered by $4M one-time IEEPA tariff refunds; data-center cooling tank line ($13M in Q1) under 4% of revenue. Per TOL/AEO/AZO lessons, lean SHORT but cap downside at 4.0%. [Analyses of the other three cut off above the screenshot.]")
+for tk, side, size, conf, why in [
+    ('JBL', 'SHORT', 3.8, 58, "Residual owned AI manufacturing after pullback; known demand and high guide already out, pure confirmation digests lower."),
+    ('HEI', 'SHORT', 2.4, 62, "Residual owned premium aerospace aftermarket at high multiple; known growth and backlog already out, confirmation digests lower."),
+    ('NDSN', 'LONG', 1.6, 55, "Residual owned precision industrial with repeated raised guides and AI packaging strength; durability clears better-than-feared."),
+    ('WOR', 'LONG', 2.2, 57, "Lower residual ownership after washout; data-center cooling tanks accelerating from small base is better-than-feared niche.")]:
+    d15('Grok', K[0], tk, side, size, conf, why, K[1], 'DOWN, 0.4 %', pn=' Wrote the size with a sign ("-3.8 %").', other_reasoning="JBL: residual ownership of the AI infrastructure manufacturing narrative remains elevated after the prior run. Stock has pulled back hard from highs but the AI demand path and high FY27 guide are already known. Last print closed lower on a beat. HEI: near 60x, durable growth and record backlog already out; prior reaction closed lower on a beat. NDSN: AI packaging and backlog acceleration already reflected in repeated raised guides; execution durability on raised outlook clears a better-than-feared threshold. WOR: construction soft but data-center liquid-cooling tanks accelerating from a small base (full prior-year volume in one recent quarter). Market is mild down today (~0.6%); pressure more likely to carry into the reaction sessions than reverse.")
+for tk, side, size, conf, why in [
+    ('JBL', 'SHORT', 0.5, 51, "Jabil guides 24% growth after a 29% quarter and I found no backlog figure. Nothing measured picks a side here."),
+    ('HEI', 'LONG', 0.5, 51, "HEICO's remaining performance obligations are 2.82 billion but I have no prior-year figure, so I cannot test the signal."),
+    ('NDSN', 'LONG', 4.0, 58, "Nordson's backlog is up 35% against 10% sales growth, accelerating from 4% in Q1. That is the pattern that has worked."),
+    ('WOR', 'SHORT', 0.5, 51, "Worthington is down 17% since early November and I found no backlog or order figure. This is a coin flip, sized like one.")]:
+    d15('Qwen', Q[0], tk, side, size, conf, why, Q[1], 'DOWN, 0.2 %', other_reasoning="Sizing honesty on NDSN: the L30 family's realised earnings-day moves average 24.51%, but those were high-beta names and NDSN's daily median is 1.35%; 4.0% is a judgement scaled to its volatility, not a measured figure. 10-session median absolute moves: NDSN 1.35%, JBL 1.39%, WOR 1.42%; HEI not computable. Not measured: Dec 15 official closes, HEI's prior-year RPO, JBL and WOR backlog, Dec 16 index, implied moves. BASIS (NDSN): backlog +35% vs sales +10%, accelerating from +4% (M); L30 (R, 3 of 3). BASIS (HEI, JBL, WOR): no testable leading indicator found (M); L31 bars the base rate (R, 33 cases); no rule picks a side - coin flips.")
+
+order = {'INTU': 0, 'KEYS': 1, 'ESTC': 2, 'ZOOM': 3, 'SMTC': 4, 'SYM': 5, 'DELL': 6, 'WDAY': 7, 'AMBA': 8, 'HPQ': 9, 'ADSK': 10, 'RBRK': 11, 'NIO': 12, 'MRVL': 13, 'CRDO': 14, 'MDB': 15, 'NTAP': 16, 'TCOM': 17, 'CRM': 18, 'SNOW': 19, 'AEO': 20, 'NTSK': 21, 'VEEV': 22, 'DOCU': 23, 'S': 24, 'GWRE': 25, 'TOL': 26, 'AZO': 27, 'GME': 28, 'LULU': 29, 'SNPS': 30, 'CASY': 31, 'AVAV': 32, 'AVGO': 33, 'ADBE': 34, 'CIEN': 35, 'BIRK': 36, 'ORCL': 37, 'HEI': 38, 'NDSN': 39, 'WOR': 40, 'JBL': 41}; mo = {'GPT': 0, 'Claude': 1, 'Grok': 2, 'Gemini': 3, 'Qwen': 4}
 R.sort(key=lambda r: (order[r['ticker']], mo[r['model']]))
 for r in R:
     m = MOVES.get(r['round'])
