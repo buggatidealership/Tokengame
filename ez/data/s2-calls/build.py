@@ -19,8 +19,8 @@ T = {'INTU': (113, 1, 'Intuit'), 'KEYS': (114, 2, 'Keysight'), 'ESTC': (115, 3, 
      'TOL': (139, 27, 'Toll Brothers'), 'AZO': (140, 28, 'AutoZone'), 'GME': (141, 29, 'GameStop'),
      'LULU': (142, 30, 'Lululemon'), 'SNPS': (143, 31, 'Synopsys'), 'CASY': (144, 32, "Casey's"), 'AVAV': (145, 33, 'AeroVironment'),
      'AVGO': (146, 34, 'Broadcom'), 'ADBE': (147, 35, 'Adobe'), 'CIEN': (148, 36, 'Ciena'), 'BIRK': (149, 37, 'Birkenstock'),
-     'ORCL': (153, 41, 'Oracle'),
-     'HEI': (154, 42, 'HEICO'), 'NDSN': (155, 43, 'Nordson'), 'WOR': (156, 44, 'Worthington Enterprises'), 'JBL': (157, 45, 'Jabil')}  # Chewy (no calls) left the sheet on 9 Dec
+     'ORCL': (150, 38, 'Oracle'),
+     'HEI': (151, 39, 'HEICO'), 'NDSN': (152, 40, 'Nordson'), 'WOR': (153, 41, 'Worthington Enterprises'), 'JBL': (154, 42, 'Jabil')}  # Chewy (no calls) left the sheet on 9 Dec
 R = []
 def add(model, app, tk, side, size, conf, why, shot, called='2026-11-19', graded='2026-11-20', **k):
     n, s2, co = T[tk]
