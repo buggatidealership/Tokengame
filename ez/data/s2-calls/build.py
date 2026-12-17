@@ -20,7 +20,8 @@ T = {'INTU': (113, 1, 'Intuit'), 'KEYS': (114, 2, 'Keysight'), 'ESTC': (115, 3, 
      'LULU': (142, 30, 'Lululemon'), 'SNPS': (143, 31, 'Synopsys'), 'CASY': (144, 32, "Casey's"), 'AVAV': (145, 33, 'AeroVironment'),
      'AVGO': (146, 34, 'Broadcom'), 'ADBE': (147, 35, 'Adobe'), 'CIEN': (148, 36, 'Ciena'), 'BIRK': (149, 37, 'Birkenstock'),
      'ORCL': (150, 38, 'Oracle'),
-     'HEI': (151, 39, 'HEICO'), 'NDSN': (152, 40, 'Nordson'), 'WOR': (153, 41, 'Worthington Enterprises'), 'JBL': (154, 42, 'Jabil')}  # Chewy (no calls) left the sheet on 9 Dec
+     'HEI': (151, 39, 'HEICO'), 'NDSN': (152, 40, 'Nordson'), 'WOR': (153, 41, 'Worthington Enterprises'), 'JBL': (154, 42, 'Jabil'),
+     'MU': (158, 46, 'Micron'), 'NKE': (159, 47, 'Nike'), 'BB': (160, 48, 'BlackBerry'), 'CCL': (161, 49, 'Carnival'), 'DRI': (162, 50, 'Darden Restaurants')}  # Chewy (no calls) left the sheet on 9 Dec
 R = []
 def add(model, app, tk, side, size, conf, why, shot, called='2026-11-19', graded='2026-11-20', **k):
     n, s2, co = T[tk]
@@ -525,7 +526,49 @@ for tk, side, size, conf, why in [
     ('WOR', 'SHORT', 0.5, 51, "Worthington is down 17% since early November and I found no backlog or order figure. This is a coin flip, sized like one.")]:
     d15('Qwen', Q[0], tk, side, size, conf, why, Q[1], 'DOWN, 0.2 %', other_reasoning="Sizing honesty on NDSN: the L30 family's realised earnings-day moves average 24.51%, but those were high-beta names and NDSN's daily median is 1.35%; 4.0% is a judgement scaled to its volatility, not a measured figure. 10-session median absolute moves: NDSN 1.35%, JBL 1.39%, WOR 1.42%; HEI not computable. Not measured: Dec 15 official closes, HEI's prior-year RPO, JBL and WOR backlog, Dec 16 index, implied moves. BASIS (NDSN): backlog +35% vs sales +10%, accelerating from +4% (M); L30 (R, 3 of 3). BASIS (HEI, JBL, WOR): no testable leading indicator found (M); L31 bars the base rate (R, 33 cases); no rule picks a side - coin flips.")
 
-order = {'INTU': 0, 'KEYS': 1, 'ESTC': 2, 'ZOOM': 3, 'SMTC': 4, 'SYM': 5, 'DELL': 6, 'WDAY': 7, 'AMBA': 8, 'HPQ': 9, 'ADSK': 10, 'RBRK': 11, 'NIO': 12, 'MRVL': 13, 'CRDO': 14, 'MDB': 15, 'NTAP': 16, 'TCOM': 17, 'CRM': 18, 'SNOW': 19, 'AEO': 20, 'NTSK': 21, 'VEEV': 22, 'DOCU': 23, 'S': 24, 'GWRE': 25, 'TOL': 26, 'AZO': 27, 'GME': 28, 'LULU': 29, 'SNPS': 30, 'CASY': 31, 'AVAV': 32, 'AVGO': 33, 'ADBE': 34, 'CIEN': 35, 'BIRK': 36, 'ORCL': 37, 'HEI': 38, 'NDSN': 39, 'WOR': 40, 'JBL': 41}; mo = {'GPT': 0, 'Claude': 1, 'Grok': 2, 'Gemini': 3, 'Qwen': 4}
+
+# 17 Dec calls (owner's screenshots, 2026-12-17/); Micron, Nike, BlackBerry report after the Dec 17 close, Carnival and Darden before the Dec 18 open; all grade at the Dec 18 close
+def d17(model, app, tk, side, size, conf, why, shot, mkt, **k):
+    add(model, app, tk, side, size, conf, why, shot, called='2026-12-17', graded='2026-12-18',
+        process_notes='Also wrote "MARKET: S&P 500 ' + mkt + ' over the same window".' + k.pop('pn', ''), **k)
+G, C, M, K, Q = ('chatgpt.com, "Investing" project', '01-gpt.png'), ('claude.ai, project "Earning Predictoor"', '02-claude.png'), ('gemini.google.com, Gemini Neon', '03-gemini.png'), ('grok.com, "Earnings Zeason" chat', '04-grok.png'), ('chat.qwen.ai, Qwen4-Max', '05-qwen.png')
+for tk, side, size, conf, why in [
+    ('MU', 'SHORT', 7.6, 56, "Flash memory wafer prices fell in November. Production for Apple starts in 2028. I expect the next sales forecast to disappoint."),
+    ('NKE', 'SHORT', 6.3, 55, "Black Friday discounts failed to draw more shoppers to Nike. Weak Jordan sales add pressure on profit margins."),
+    ('BB', 'SHORT', 10.2, 57, "QNX earns royalties as cars roll off the line. Chinese car output fell, and last quarter's big licensing deal looks hard to repeat."),
+    ('CCL', 'LONG', 5.5, 58, "Carnival has a record share of cabins booked for 2027 at record prices. Cheaper fuel could let it keep more of each fare."),
+    ('DRI', 'LONG', 4.6, 60, "Olive Garden raised the starting price of its pasta deal and still drew over 5% more visits each month from September to November.")]:
+    d17('GPT', G[0], tk, side, size, conf, why, G[1], 'DOWN, 0.6 %', pn=' Wrote "All five share the December 17-18 closing window." Predictions saved in EZ-ENGINEERING.md.')
+for tk, side, size, conf, why in [
+    ('MU', 'SHORT', 6.0, 58, "Up 18% in five days with chip stocks up 14%. A good forecast is mostly paid for, and runs like this have usually been sold on the report."),
+    ('NKE', 'LONG', 5.0, 54, "Nike warned in October this quarter would look weak and reaffirmed its year in November. The stock is down by half and has not run up."),
+    ('BB', 'LONG', 6.0, 55, "Up 44% in a month, which usually gets sold, but BlackBerry's own run-ups into its reports were bought five times out of six."),
+    ('CCL', 'LONG', 4.5, 54, "Carnival said 2027 is booked at record prices and it usually beats its own guidance. The risk is fuel, up 6% in two days."),
+    ('DRI', 'SHORT', 3.0, 58, "Darden's own outlook needs profit growth to double after a 4% first quarter, while Olive Garden sales grew only 1%.")]:
+    d17('Claude', C[0], tk, side, size, conf, why, C[1], 'UP, 0.1 %', pn=' Notes above the calls: "BB is the call most at risk"; "My long calls are weak. They are 11 of 35, and three of today\'s five are longs"; "The market call is a coin." Grade scheduled for 10:40 PM GMT+1 on Dec 18. Changed files MU_2026-12-17.md, NKE_2026-12-17.md, CALIBRATION.csv, STATEMENTS.md.')
+for tk, side, size, conf, why in [
+    ('MU', 'LONG', 4.0, 56, "At 4.7x FY27 EPS and 34% off highs with a $35B buyback and sold-out HBM, Micron can still edge higher even after a 17% weekly bounce."),
+    ('NKE', 'SHORT', 4.5, 58, "At 27x FY27 EPS with paused buybacks, 107% dividend payout, and falling store traffic, low Q2 EPS bars have still sold off on weak sales."),
+    ('BB', 'SHORT', 6.0, 55, "Up 201% YTD to 55x FY27 EPS and 11x sales with 99% insider selling, Q3 faces a sharp licensing drop from $22M to $6M into retail hype."),
+    ('CCL', 'LONG', 3.5, 56, "At 11x forward EPS with record $7.6B deposits, cooler oil vs Q4 fuel guidance, and four straight post-earnings rallies, upside leads."),
+    ('DRI', 'SHORT', 3.5, 57, "Eight pre-print target hikes at 20x EPS meet a 1-for-4 beat streak, negative estimate revisions, and softer casual-dining traffic.")]:
+    d17('Gemini', M[0], tk, side, size, conf, why, M[1], 'DOWN, 0.4 %', other_reasoning="[cut off above] ...Carnival's 4-for-4 streak, Darden has beaten EPS in only 1 of its last 4 quarters (missing twice and meeting once, falling -6.5% after Q1 in September), carries a negative -0.14% Zacks Earnings ESP, 3.2x debt-to-equity (0.3x current ratio), and faces unfavorable mix, menu investments, and 2.5%-3% food/beef inflation amid flat 0.0% Nov U.S. retail sales and slowing casual-dining peer comps. Applying our ADSK / AZO lessons - fading crowded pre-print target hikes at >20x earnings when beat consistency and revisions lag - favors SHORT, 3.5 % at 57 % confidence (sized conservatively for DRI's low 0.59 beta). (Could not verify live Dec 17 intraday price or options-implied move %.)")
+for tk, side, size, conf, why in [
+    ('MU', 'SHORT', 3.2, 62, "Residual owned AI-memory story after multi-year run; confirmation of known tightness digests lower."),
+    ('NKE', 'SHORT', 4.8, 65, "Residual owned footwear turnaround after washout; China reset and reaffirmed decline confirm softness."),
+    ('BB', 'LONG', 3.6, 58, "Quantum validation is incremental catalyst on partially washed cyber name; lower-ownership positive setup."),
+    ('CCL', 'SHORT', 2.4, 60, "Residual owned cruise demand; record bookings already known so print is pure confirmation."),
+    ('DRI', 'SHORT', 1.7, 57, "Residual owned restaurant narrative; mixed comps and calendar effects digest as confirmation.")]:
+    d17('Grok', K[0], tk, side, size, conf, why, K[1], 'UP, 1.4 %', pn=' Wrote the size with a sign ("-3.2 %").', other_reasoning="[cut off above] ...CCL: residual owned cruise-recovery narrative. Record 2027 bookings and deposits already known from prior print; this maps as confirmation of owned demand strength rather than new acceleration. Last strong reaction does not reclassify residual ownership as fractured. DRI: residual owned casual-dining narrative. Mixed comps (Olive Garden softer, LongHorn stronger), calendar effects, and prior mild negative reaction. Confirmation of known traffic/value trends without clear better-than-feared sequential acceleration. Market window (Dec 17 close to Dec 18 close): broad chip/AI rebound today on low jobless claims and risk-on, but residual digestion risk into the close.")
+for tk, side, size, conf, why in [
+    ('MU', 'LONG', 3.0, 57, "Micron sells the scarce input and calls an 86% gross margin its floor for the year. It is the seller, not the squeeze."),
+    ('NKE', 'SHORT', 0.5, 52, "Nike's earnings bar is cut 32% on a 10% sales decline. That is the Lululemon shape and a low bar can be beaten hard."),
+    ('BB', 'SHORT', 1.0, 54, "BlackBerry guides this quarter below the one it just reported, and the stock is up 46% in six weeks into the print."),
+    ('CCL', 'SHORT', 2.0, 55, "Carnival reports its fiscal fourth quarter after raising the year twice. The 2027 guide is the event, not the raise."),
+    ('DRI', 'SHORT', 0.5, 52, "Darden has no leading indicator I can measure and a consensus up 8.7%. This is the base rate, not a company view.")]:
+    d17('Qwen', Q[0], tk, side, size, conf, why, Q[1], 'UP, 0.4 %', other_reasoning="[cut off above] ...properly applied. Also no Dec 17 official closes, no BB full guide range, no implied moves except NKE's 8.29% (finance.yahoo.com). BASIS (MU): $61.5B guide and 86.25% margin floor (M); L17 chain position as the seller (R, 1 of 1); AVGO precedent (R, 1 case). BASIS (CCL): fiscal Q4 with FY26 EPS raised 2.22->2.24 (M); L34 (R, 1 of 1). BASIS (NKE, BB, DRI): base rate 21 of 37 (R, 37 cases); BB guide -12.4% sequential (M); L32 risk on NKE (R, 1 of 1).")
+
+order = {'INTU': 0, 'KEYS': 1, 'ESTC': 2, 'ZOOM': 3, 'SMTC': 4, 'SYM': 5, 'DELL': 6, 'WDAY': 7, 'AMBA': 8, 'HPQ': 9, 'ADSK': 10, 'RBRK': 11, 'NIO': 12, 'MRVL': 13, 'CRDO': 14, 'MDB': 15, 'NTAP': 16, 'TCOM': 17, 'CRM': 18, 'SNOW': 19, 'AEO': 20, 'NTSK': 21, 'VEEV': 22, 'DOCU': 23, 'S': 24, 'GWRE': 25, 'TOL': 26, 'AZO': 27, 'GME': 28, 'LULU': 29, 'SNPS': 30, 'CASY': 31, 'AVAV': 32, 'AVGO': 33, 'ADBE': 34, 'CIEN': 35, 'BIRK': 36, 'ORCL': 37, 'HEI': 38, 'NDSN': 39, 'WOR': 40, 'JBL': 41, 'MU': 42, 'NKE': 43, 'BB': 44, 'CCL': 45, 'DRI': 46}; mo = {'GPT': 0, 'Claude': 1, 'Grok': 2, 'Gemini': 3, 'Qwen': 4}
 R.sort(key=lambda r: (order[r['ticker']], mo[r['model']]))
 for r in R:
     m = MOVES.get(r['round'])
