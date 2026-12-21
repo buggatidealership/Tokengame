@@ -1,8 +1,8 @@
 """Sound for the R106 resolution cuts: python3 mix.py <cues.json> <dur> <bed> <bed_at> <bed_gain> <out.wav>.
 cues.json is written by render.js from the page's window.CUES ([t, sound, peak]) and window.MUSIC ({f, at}: the bed and where it enters,
 which overrides bed/bed_at). Each cue is placed so its loudest sample lands on its time, so a hit sits on the frame that shows it."""
-import subprocess, numpy as np, wave, sys, json
-SR = 48000; H = '/home/user/Tokengame/ez/tools/concepts/launchvid/hedra/music/'
+import os, subprocess, numpy as np, wave, sys, json
+SR = 48000; H = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'launchvid', 'hedra', 'music', '')
 cj, dur, bed, bat, bg, out = sys.argv[1], float(sys.argv[2]), sys.argv[3], float(sys.argv[4]), float(sys.argv[5]), sys.argv[6]
 J = json.load(open(cj)); N = int(SR * dur)
 if J.get('music'): bed, bat = J['music']['f'], J['music']['at']

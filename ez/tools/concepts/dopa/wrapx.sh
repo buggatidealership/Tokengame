@@ -7,7 +7,7 @@
 set -e
 F=$(cd "$(dirname "$0")" && pwd); PAGE=$1; DUR=$2; OUT=$3; BED=${4:-s1-wrap}; BAT=${5:-0}; BG=${6:-.28}
 [ -n "$OUT" ] || { echo "usage: bash wrapx.sh <page.html> <seconds> <out name> [bed] [bed at] [gain]"; exit 1; }
-S=/tmp/claude-0/-home-user-Tokengame/49afce95-8870-516a-9c3b-e2b261d2a0d8/scratchpad; mkdir -p "$S/nvr"
+S=${EZ_SCRATCH:-${TMPDIR:-/tmp}/ez-render}; mkdir -p "$S/nvr"
 exec 9>"$S/nvr/render.lock"; flock 9
 W="$S/nvr/x-$OUT"; rm -rf "${W:?}"; mkdir -p "$W"
 curl -s -o /dev/null localhost:8993 || { setsid nohup python3 -m http.server 8993 --directory "$F" </dev/null >/dev/null 2>&1 9>&- & disown; for i in 1 2 3 4 5 6; do curl -s -o /dev/null localhost:8993 && break; python3 -c "import time;time.sleep(.5)"; done; }
