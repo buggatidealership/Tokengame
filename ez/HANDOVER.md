@@ -120,6 +120,7 @@ An outcome film for a whole close also exists: `bash close.sh <YYYY-MM-DD>` in t
 ## 8. Open items
 
 - Lennar, Accenture and General Mills (16 Dec calls) have no reasoning in the calls log, because no screenshots were sent. Qwen's Lennar call is missing in the sheet.
+- The sheet also holds each AI's confidence and its S&P 500 call for rounds 124 to 162 (`... CONF (%)` and `... MKT` columns). The site does not read them: confidence on the Feed comes from the calls log (checked 21 Dec: the two agree on every logged call), and the S&P call is shown nowhere.
 - `MOVES` in `build.py` stops at round 123, so the outcome columns of `calls.csv` are blank after that. The site is unaffected: it grades from the sheet.
 - These moves are large and were not confirmed outside the sheet: Birkenstock -23.05, Worthington +19.61, Jabil +20.99.
 - Alert service (Telegram and web push), `ez/tools/alerts/`: built and tested, never deployed.
